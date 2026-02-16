@@ -11,30 +11,19 @@
             box-sizing: border-box;
         }
 
-        :root {
-            --black: #000000;
-            --dark-gray: #2d3748;
-            --medium-gray: #4a5568;
-            --light-gray: #cbd5e0;
-            --lighter-gray: #e2e8f0;
-            --white: #ffffff;
-        }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
             line-height: 1.6;
-            color: var(--dark-gray);
-            background: var(--white);
-            /* Optimizado para iframe */
-            overflow-x: hidden;
+            color: #000;
+            background: #fff;
         }
 
-        /* HEADER - Más compacto para Notion */
+        /* HEADER */
         .header {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
             padding: 1.5rem 1rem;
-            border-bottom: 3px solid var(--dark-gray);
+            border-bottom: 3px solid #000;
         }
 
         .header-content {
@@ -49,18 +38,16 @@
         }
 
         .header p {
-            opacity: 0.9;
             font-size: 0.9rem;
         }
 
-        /* NAVIGATION - Sticky optimizado */
+        /* NAV */
         .nav {
-            background: white;
+            background: #fff;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 2px solid var(--black);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #000;
         }
 
         .nav-content {
@@ -68,51 +55,32 @@
             margin: 0 auto;
             display: flex;
             gap: 0;
-            padding: 0;
             overflow-x: auto;
-            /* Ocultar scrollbar pero mantener funcionalidad */
-            scrollbar-width: thin;
-            scrollbar-color: var(--light-gray) transparent;
-        }
-
-        .nav-content::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .nav-content::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .nav-content::-webkit-scrollbar-thumb {
-            background: var(--light-gray);
-            border-radius: 2px;
         }
 
         .nav-btn {
             padding: 0.75rem 1.25rem;
             border: none;
-            border-right: 1px solid var(--light-gray);
-            background: white;
-            color: var(--dark-gray);
+            border-right: 1px solid #ccc;
+            background: #fff;
+            color: #000;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.9rem;
             transition: all 0.2s;
             white-space: nowrap;
-            flex-shrink: 0;
         }
 
         .nav-btn:hover {
-            background: var(--lighter-gray);
-            color: var(--black);
+            background: #f0f0f0;
         }
 
         .nav-btn.active {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
         }
 
-        /* CONTAINER - Ajustado para Notion */
+        /* CONTAINER */
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -122,43 +90,31 @@
         /* SECTIONS */
         .section {
             display: none;
-            animation: fadeIn 0.3s;
         }
 
         .section.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* CARDS - Más compactos */
+        /* CARDS */
         .card {
-            background: white;
-            border: 2px solid var(--black);
+            background: #fff;
+            border: 2px solid #000;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
-            transition: all 0.3s;
-        }
-
-        .card:hover {
-            box-shadow: 6px 6px 0 var(--black);
-            transform: translate(-3px, -3px);
         }
 
         .card h2 {
-            color: var(--black);
+            color: #000;
             margin-bottom: 0.75rem;
             font-size: 1.5rem;
-            border-bottom: 3px solid var(--black);
+            border-bottom: 3px solid #000;
             padding-bottom: 0.5rem;
             font-weight: 700;
         }
 
         .card h3 {
-            color: var(--dark-gray);
+            color: #000;
             margin-top: 1.25rem;
             margin-bottom: 0.75rem;
             font-size: 1.15rem;
@@ -166,7 +122,7 @@
         }
 
         .card h4 {
-            color: var(--dark-gray);
+            color: #000;
             margin-top: 1rem;
             margin-bottom: 0.5rem;
             font-size: 1rem;
@@ -182,73 +138,51 @@
         }
 
         .grid-item {
-            background: white;
+            background: #fff;
             padding: 1.25rem;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
             cursor: pointer;
             transition: all 0.2s;
         }
 
         .grid-item:hover {
-            background: var(--black);
-            color: white;
-            transform: scale(1.02);
+            background: #000;
+            color: #fff;
         }
 
         .grid-item h4 {
-            color: inherit;
-            margin-bottom: 0.5rem;
+            margin: 0 0 0.5rem 0;
             font-size: 1rem;
-            margin-top: 0;
         }
 
         .grid-item p {
-            color: inherit;
             font-size: 0.875rem;
-            opacity: 0.85;
             margin: 0;
         }
 
-        .grid-item:hover h4,
-        .grid-item:hover p {
-            color: white;
-        }
-
-        /* BADGES */
+        /* BADGE */
         .badge {
             display: inline-block;
             padding: 0.35rem 0.7rem;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
             font-size: 0.75rem;
             font-weight: 600;
             margin: 0.25rem 0.25rem 0.25rem 0;
-            background: white;
-            color: var(--black);
+            background: #fff;
+            color: #000;
         }
 
         .badge-primary { 
-            background: var(--black); 
-            color: white; 
+            background: #000; 
+            color: #fff; 
         }
 
-        .badge-success { 
-            background: white; 
-            color: var(--black);
-            border-style: double;
+        .badge-outline {
             border-width: 3px;
+            border-style: double;
         }
 
-        .badge-warning { 
-            background: var(--dark-gray); 
-            color: white; 
-        }
-
-        .badge-secondary { 
-            background: var(--lighter-gray); 
-            color: var(--black); 
-        }
-
-        /* TIMELINE - Más compacto */
+        /* TIMELINE */
         .timeline {
             position: relative;
             padding: 1.5rem 0;
@@ -272,8 +206,8 @@
             top: 0;
             width: 16px;
             height: 16px;
-            border: 3px solid var(--black);
-            background: white;
+            border: 3px solid #000;
+            background: #fff;
         }
 
         .timeline-item::after {
@@ -283,7 +217,7 @@
             top: 16px;
             width: 3px;
             height: calc(100% + 1.5rem);
-            background: var(--black);
+            background: #000;
         }
 
         .timeline-item:last-child::after {
@@ -299,83 +233,72 @@
         .checklist li {
             padding: 0.65rem;
             margin: 0.4rem 0;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
             position: relative;
             padding-left: 2.25rem;
             cursor: pointer;
-            transition: all 0.2s;
             font-size: 0.9rem;
         }
 
-        .checklist li:hover {
-            background: var(--lighter-gray);
-        }
-
         .checklist li::before {
-            content: '☐';
+            content: '';
             position: absolute;
             left: 0.65rem;
             font-size: 1.1rem;
-            color: var(--black);
         }
 
         .checklist li.checked {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
         }
 
         .checklist li.checked::before {
-            content: '✓';
-            color: white;
+            content: '';
         }
 
         /* TABLE */
         .table-responsive {
             overflow-x: auto;
             margin: 1.25rem 0;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background: white;
             font-size: 0.9rem;
         }
 
         th {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
             padding: 0.75rem;
             text-align: left;
             font-weight: 600;
-            border: 1px solid var(--black);
+            border: 1px solid #000;
         }
 
         td {
             padding: 0.75rem;
-            border: 1px solid var(--black);
+            border: 1px solid #000;
         }
 
         tr:nth-child(even) {
-            background: var(--lighter-gray);
+            background: #f5f5f5;
         }
 
         /* CODE */
         .code-block {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
             padding: 1.25rem;
-            border: 3px solid var(--black);
+            border: 3px solid #000;
             overflow-x: auto;
             margin: 1.25rem 0;
-            font-family: 'Courier New', Consolas, Monaco, monospace;
+            font-family: 'Courier New', monospace;
             font-size: 0.85rem;
             line-height: 1.6;
-        }
-
-        .code-block .comment {
-            color: var(--light-gray);
+            white-space: pre;
         }
 
         /* PROCESS FLOW */
@@ -391,21 +314,21 @@
         .process-step {
             flex: 1;
             min-width: 140px;
-            background: white;
+            background: #fff;
             padding: 1.25rem;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
             text-align: center;
             position: relative;
         }
 
         .process-step::after {
-            content: '→';
+            content: '';
             position: absolute;
             right: -1.25rem;
             top: 50%;
             transform: translateY(-50%);
             font-size: 1.5rem;
-            color: var(--black);
+            color: #000;
             font-weight: bold;
         }
 
@@ -414,11 +337,11 @@
         }
 
         .process-step .number {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
             width: 36px;
             height: 36px;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -428,60 +351,48 @@
         }
 
         .process-step h4 {
-            color: var(--black);
-            margin-bottom: 0.4rem;
+            margin: 0 0 0.4rem 0;
             font-size: 0.95rem;
-            margin-top: 0;
         }
 
         .process-step p {
             font-size: 0.85rem;
-            color: var(--medium-gray);
             margin: 0;
         }
 
         /* ACCORDION */
         .accordion-item {
-            background: white;
+            background: #fff;
             margin-bottom: 1rem;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
         }
 
         .accordion-header {
             padding: 1.25rem;
-            background: white;
+            background: #fff;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.2s;
-            border-bottom: 2px solid transparent;
         }
 
         .accordion-header:hover {
-            background: var(--lighter-gray);
+            background: #f5f5f5;
         }
 
         .accordion-item.active .accordion-header {
-            background: var(--black);
-            color: white;
-            border-bottom: 2px solid white;
+            background: #000;
+            color: #fff;
         }
 
         .accordion-header h4 {
-            color: inherit;
             margin: 0;
             font-size: 1.05rem;
         }
 
         .accordion-icon {
-            transition: transform 0.3s;
             font-weight: bold;
             font-size: 1.2rem;
-        }
-
-        .accordion-item.active .accordion-icon {
-            transform: rotate(180deg);
         }
 
         .accordion-content {
@@ -491,59 +402,37 @@
         }
 
         .accordion-item.active .accordion-content {
-            max-height: 5000px;
+            max-height: 10000px;
         }
 
         .accordion-body {
             padding: 1.25rem;
-            border-top: 2px solid var(--black);
+            border-top: 2px solid #000;
         }
 
         /* ALERT */
         .alert {
             padding: 1rem 1.25rem;
-            border: 3px solid var(--black);
+            border: 3px solid #000;
             margin: 1rem 0;
             font-size: 0.9rem;
         }
 
-        .alert-success {
-            background: white;
-            border-style: double;
-            border-width: 4px;
-        }
-
-        .alert-warning {
-            background: var(--lighter-gray);
-        }
-
-        .alert-danger {
-            background: var(--black);
-            color: white;
-        }
-
-        .alert-info {
-            background: white;
+        .alert-outline {
             border-style: dashed;
         }
 
         /* FOOTER */
         .footer {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
             padding: 1.5rem;
             text-align: center;
             margin-top: 3rem;
-            border-top: 3px solid var(--dark-gray);
             font-size: 0.9rem;
         }
 
-        .footer a {
-            color: white;
-            text-decoration: underline;
-        }
-
-        /* QUICK ACCESS - Ajustado para Notion */
+        /* QUICK ACCESS */
         .quick-access {
             position: fixed;
             bottom: 1.5rem;
@@ -552,37 +441,33 @@
         }
 
         .quick-btn {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
             width: 50px;
             height: 50px;
-            border: 2px solid var(--black);
+            border: 2px solid #000;
             border-radius: 50%;
             cursor: pointer;
             font-size: 1.3rem;
-            transition: all 0.2s;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .quick-btn:hover {
-            background: white;
-            color: var(--black);
-            transform: scale(1.1);
+            background: #fff;
+            color: #000;
         }
 
         .quick-menu {
             position: absolute;
             bottom: 65px;
             right: 0;
-            background: white;
-            border: 2px solid var(--black);
+            background: #fff;
+            border: 2px solid #000;
             padding: 0.75rem;
             display: none;
             min-width: 180px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
         .quick-menu.active {
@@ -592,8 +477,7 @@
         .quick-menu-item {
             padding: 0.65rem;
             cursor: pointer;
-            border-bottom: 1px solid var(--light-gray);
-            transition: all 0.2s;
+            border-bottom: 1px solid #ccc;
             font-size: 0.85rem;
         }
 
@@ -602,195 +486,112 @@
         }
 
         .quick-menu-item:hover {
-            background: var(--black);
-            color: white;
+            background: #000;
+            color: #fff;
         }
 
-        /* LINKS */
-        a {
-            color: var(--black);
-            text-decoration: underline;
-        }
-
-        a:hover {
-            color: var(--medium-gray);
-        }
-
-        /* UTILITIES */
-        strong {
-            font-weight: 700;
-            color: var(--black);
-        }
-
-        ul:not(.checklist), ol {
-            margin-left: 1.5rem;
-            margin-top: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        ul:not(.checklist) li, ol li {
-            margin: 0.25rem 0;
-        }
-
-        p {
-            margin-bottom: 0.75rem;
-        }
-
-        /* RESPONSIVE - Optimizado para Notion mobile */
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            .header {
-                padding: 1rem;
-            }
-
-            .header h1 {
-                font-size: 1.25rem;
-            }
-
-            .header p {
-                font-size: 0.85rem;
-            }
-
-            .nav-btn {
-                padding: 0.65rem 1rem;
-                font-size: 0.85rem;
-            }
-
-            .container {
-                padding: 1rem 0.75rem;
-            }
-
-            .card {
-                padding: 1.25rem;
-            }
-
             .process-flow {
                 flex-direction: column;
             }
-
             .process-step {
                 width: 100%;
             }
-
             .process-step::after {
-                content: '↓';
+                content: '';
                 right: 50%;
                 top: auto;
                 bottom: -1.25rem;
                 transform: translateX(50%);
             }
-
             .grid {
                 grid-template-columns: 1fr;
             }
-
-            .quick-btn {
-                width: 45px;
-                height: 45px;
-                font-size: 1.2rem;
-            }
         }
 
-        /* Scroll suave */
-        html {
-            scroll-behavior: smooth;
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
         }
 
-        /* Print styles - por si alguien imprime */
-        @media print {
-            .nav, .quick-access {
-                display: none;
-            }
-            
-            .accordion-content {
-                max-height: none !important;
-            }
-            
-            .accordion-item {
-                page-break-inside: avoid;
-            }
+        p {
+            margin-bottom: 0.75rem;
         }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
     <div class="header">
         <div class="header-content">
-            <h1>📊 Protocolo de Investigación Estratégica</h1>
+            <h1>Protocolo de Investigación Estratégica</h1>
             <p>Dirección de Prospectiva Estratégica | GM Capital</p>
             <div style="margin-top: 0.5rem;">
-                <span class="badge badge-success">v1.0</span>
-                <span class="badge badge-secondary">Feb 2025</span>
+                <span class="badge badge-outline">v1.0</span>
+                <span class="badge">Febrero 2026</span>
             </div>
         </div>
     </div>
 
-    <!-- NAVIGATION -->
     <nav class="nav">
         <div class="nav-content">
-            <button class="nav-btn active" onclick="showSection('inicio')">🏠 Inicio</button>
-            <button class="nav-btn" onclick="showSection('playbooks')">📚 Playbooks</button>
-            <button class="nav-btn" onclick="showSection('casos')">🎯 Casos</button>
-            <button class="nav-btn" onclick="showSection('templates')">📝 Templates</button>
-            <button class="nav-btn" onclick="showSection('herramientas')">🛠️ Herramientas</button>
-            <button class="nav-btn" onclick="showSection('recursos')">📖 Recursos</button>
+            <button class="nav-btn active" onclick="showSection('inicio')">Inicio</button>
+            <button class="nav-btn" onclick="showSection('playbooks')">Playbooks</button>
+            <button class="nav-btn" onclick="showSection('casos')">Casos</button>
+            <button class="nav-btn" onclick="showSection('templates')">Templates</button>
+            <button class="nav-btn" onclick="showSection('herramientas')">Herramientas</button>
+            <button class="nav-btn" onclick="showSection('recursos')">Recursos</button>
         </div>
     </nav>
 
-    <!-- CONTAINER -->
     <div class="container">
 
         <!-- INICIO -->
         <div id="inicio" class="section active">
             <div class="card">
                 <h2>Bienvenido</h2>
-                <p>Guía operativa para investigaciones estratégicas que fundamenten decisiones de alto impacto en GMC y GMD.</p>
+                <p>Guía operativa para investigaciones estratégicas que fundamenten decisiones de alto impacto en GM Capital y GM Desarrollos.</p>
             </div>
 
             <div class="card">
-                <h2>🚀 Acceso Rápido</h2>
+                <h2>Acceso Rápido</h2>
                 
                 <div class="grid">
                     <div class="grid-item" onclick="showPlaybook('cuantitativo')">
-                        <h4>📊 Cuantitativo</h4>
-                        <p>Análisis de datos numéricos</p>
-                        <span class="badge badge-primary">Playbook 1</span>
+                        <h4>Cuantitativo</h4>
+                        <p>Cuando tienes datos disponibles</p>
                     </div>
                     
                     <div class="grid-item" onclick="showPlaybook('cualitativo')">
-                        <h4>🎤 Cualitativo</h4>
-                        <p>Entrevistas y contexto</p>
-                        <span class="badge badge-primary">Playbook 2</span>
+                        <h4>Cualitativo</h4>
+                        <p>Cuando necesitas explorar</p>
                     </div>
                     
                     <div class="grid-item" onclick="showPlaybook('mixto')">
-                        <h4>🔄 Mixto</h4>
-                        <p>Números + Contexto</p>
-                        <span class="badge badge-primary">Playbook 3</span>
+                        <h4>Mixto</h4>
+                        <p>Combinación de ambos</p>
                     </div>
                     
                     <div class="grid-item" onclick="showPlaybook('prospectivo')">
-                        <h4>🔮 Prospectiva</h4>
-                        <p>Escenarios futuros</p>
-                        <span class="badge badge-primary">Playbook 4</span>
+                        <h4>Prospectivo</h4>
+                        <p>Horizonte >5 años</p>
                     </div>
                     
                     <div class="grid-item" onclick="showCaso('densidad')">
-                        <h4>⚖️ Caso Real</h4>
-                        <p>Densidad Optativa</p>
-                        <span class="badge badge-success">Redes Bayesianas</span>
+                        <h4>Caso Real</h4>
+                        <p>Densidad Optativa ZUL</p>
                     </div>
                     
                     <div class="grid-item" onclick="showSection('herramientas')">
-                        <h4>✅ Checklist</h4>
+                        <h4>Checklist</h4>
                         <p>Control de calidad</p>
-                        <span class="badge badge-warning">Herramienta</span>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h2>🎯 4 Principios</h2>
+                <h2>4 Principios</h2>
                 
                 <div class="grid">
                     <div class="grid-item">
@@ -807,39 +608,55 @@
                     </div>
                     <div class="grid-item">
                         <h4>4. Aprendizaje</h4>
-                        <p>Retrospectivas siempre</p>
+                        <p>Mejora continua</p>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h2>🔄 Proceso: 6 Fases</h2>
+                <h2>Proceso: 6 Fases</h2>
                 
                 <div class="timeline">
                     <div class="timeline-item">
                         <h4>1. Encuadre</h4>
-                        <p>Alcance y preguntas <span class="badge badge-secondary">1-2 sem</span></p>
+                        <p>Pregunta, stakeholders, decisión esperada</p>
                     </div>
                     <div class="timeline-item">
                         <h4>2. Arquitectura</h4>
-                        <p>Sistema de recolección <span class="badge badge-secondary">1-2 sem</span></p>
+                        <p>Fuentes, variables, métodos</p>
                     </div>
                     <div class="timeline-item">
                         <h4>3. Investigación</h4>
-                        <p>Levantamiento <span class="badge badge-secondary">4-8 sem</span></p>
+                        <p>Levantamiento de campo/gabinete</p>
                     </div>
                     <div class="timeline-item">
                         <h4>4. Análisis</h4>
-                        <p>Datos → Insights <span class="badge badge-secondary">2-3 sem</span></p>
+                        <p>Hallazgos, escenarios, implicaciones</p>
                     </div>
                     <div class="timeline-item">
                         <h4>5. Socialización</h4>
-                        <p>Presentar hallazgos <span class="badge badge-secondary">1-2 sem</span></p>
+                        <p>Presentación, talleres, roadmap</p>
                     </div>
                     <div class="timeline-item">
                         <h4>6. Aprendizaje</h4>
-                        <p>Retrospectiva <span class="badge badge-secondary">1 sem</span></p>
+                        <p>Retrospectiva y mejora</p>
                     </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Matriz de Decisión Metodológica</h2>
+                <div class="code-block">
+            NATURALEZA DE LA PREGUNTA
+                    |
+      "¿POR QUÉ?"  |  "¿QUÉ TANTO?"  |  "¿CÓMO?"
+                    |                 |
+       CUALITATIVO  |   CUANTITATIVO  |    MIXTO
+                    |                 |
+    • Exploración  |   • Medición    | • Integración
+    • Entrevistas  |   • Encuestas   | • Validación
+    • Observación  |   • Estadística | • Triangular
+    • Etnografía   |   • Modelación  |
                 </div>
             </div>
         </div>
@@ -847,23 +664,39 @@
         <!-- PLAYBOOKS -->
         <div id="playbooks" class="section">
             <div class="card">
-                <h2>📚 Playbooks Operativos</h2>
-                <p>Guías paso a paso para cada tipo de investigación</p>
+                <h2>Playbooks Operativos</h2>
+                <p>Guías detalladas basadas en metodología GMC</p>
             </div>
 
-            <!-- P1: CUANTITATIVO -->
+            <!-- PLAYBOOK 1 -->
             <div class="accordion-item" id="playbook-cuantitativo">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <h4>📊 Playbook 1: Cuantitativo</h4>
-                    <span class="accordion-icon">▼</span>
+                    <h4>Playbook 1: Investigación Cuantitativa</h4>
+                    <span class="accordion-icon"></span>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-body">
-                        <div class="alert alert-info">
-                            <strong>Usar cuando:</strong> Tienes datos + pregunta descriptiva o correlacional
+                        <div class="alert alert-outline">
+                            <strong>Usar cuando:</strong> Tienes datos disponibles + pregunta descriptiva/correlacional
                         </div>
 
-                        <h3>Proceso 4 Pasos</h3>
+                        <h3>Cuándo Usar Cuantitativo</h3>
+                        <h4>Contexto</h4>
+                        <ul>
+                            <li>Tienes hipótesis claras que probar</li>
+                            <li>Necesitas medir magnitudes</li>
+                            <li>Requieres generalizar resultados</li>
+                        </ul>
+
+                        <h4>Objetivos</h4>
+                        <ul>
+                            <li>Cuantificar fenómenos</li>
+                            <li>Establecer correlaciones</li>
+                            <li>Predecir comportamientos</li>
+                            <li>Comparar grupos o escenarios</li>
+                        </ul>
+
+                        <h3>Proceso de 4 Pasos (7-12 días)</h3>
                         
                         <div class="process-flow">
                             <div class="process-step">
@@ -888,111 +721,204 @@
                             </div>
                         </div>
 
-                        <h3>Paso 1: Extracción</h3>
+                        <h3>Paso 1: Extracción (1-2 días)</h3>
                         <ul class="checklist">
-                            <li>Identificar fuente confiable (GMC, INEGI, AMPI)</li>
-                            <li>Definir período temporal</li>
-                            <li>Exportar en formato limpio (.xlsx, .csv)</li>
-                            <li>Guardar versión RAW sin modificar</li>
+                            <li>Identificar fuente (dashboard GMC, INEGI, AMPI)</li>
+                            <li>Definir período (¿cuántos años/meses?)</li>
+                            <li>Exportar formato limpio (.xlsx, .csv)</li>
+                            <li>Guardar versión RAW en /Datos/raw_[fecha].xlsx</li>
                         </ul>
 
-                        <h3>Paso 2: Limpieza</h3>
+                        <h3>Paso 2: Limpieza (2-3 días)</h3>
                         <div class="table-responsive">
                             <table>
                                 <tr>
                                     <th>Problema</th>
                                     <th>Solución</th>
+                                    <th>Herramienta Excel</th>
                                 </tr>
                                 <tr>
                                     <td>Valores faltantes</td>
                                     <td>Eliminar o imputar promedio</td>
+                                    <td>Filtros, buscar vacíos</td>
                                 </tr>
                                 <tr>
                                     <td>Duplicados</td>
+                                    <td>Eliminar duplicados</td>
                                     <td>Datos > Quitar duplicados</td>
                                 </tr>
                                 <tr>
                                     <td>Formatos inconsistentes</td>
-                                    <td>Estandarizar fechas/decimales</td>
+                                    <td>Estandarizar</td>
+                                    <td>Formato de celdas</td>
                                 </tr>
                                 <tr>
                                     <td>Outliers</td>
                                     <td>Identificar y decidir</td>
+                                    <td>Gráfico de caja</td>
                                 </tr>
                             </table>
                         </div>
 
-                        <div class="alert alert-warning">
+                        <div class="alert">
                             <strong>CRÍTICO:</strong> Documenta transformaciones en log_limpieza.txt
                         </div>
 
-                        <div class="code-block">
-LOG DE LIMPIEZA
+                        <div class="code-block">LOG DE LIMPIEZA
 Archivo: raw_ocupacion_2024.xlsx
-Fecha: 2025-02-16
+Fecha: 2026-02-16
 
 Acciones:
-1. Eliminadas 12 filas vacías
-2. Estandarizado "SN PEDRO" → "San Pedro"
-3. Outlier 150% → reemplazado
+1. Eliminadas 12 filas con "area_rentable" vacía
+2. Estandarizados: "SN PEDRO"  "San Pedro"
+3. Outlier SPGG (150%): error corregido
 
-250 filas → 238 limpias
-                        </div>
+Resultado: 250 filas  238 limpias
+Guardado: /Datos/clean_ocupacion_2024.xlsx</div>
 
-                        <h3>Paso 3: Análisis Básico</h3>
+                        <h3>Paso 3: Análisis (3-5 días)</h3>
+                        <p><strong>Análisis básico (siempre hacer):</strong></p>
                         <ol>
-                            <li><strong>Estadística descriptiva:</strong> Media, mediana, desviación</li>
-                            <li><strong>Tendencias:</strong> Gráfico línea temporal</li>
-                            <li><strong>Comparaciones:</strong> Gráfico barras por grupo</li>
-                            <li><strong>Correlaciones:</strong> Gráfico dispersión</li>
+                            <li><strong>Estadística descriptiva:</strong> Media, mediana, moda, desviación</li>
+                            <li><strong>Tendencias:</strong> ¿Sube o baja? Gráfico línea</li>
+                            <li><strong>Comparaciones:</strong> Grupo A vs B - Barras</li>
+                            <li><strong>Correlaciones:</strong> Variable X con Y - Dispersión</li>
                         </ol>
 
-                        <h3>Paso 4: Visualización</h3>
-                        <div class="grid" style="grid-template-columns: 1fr 1fr;">
-                            <div>
-                                <h4>✅ Hacer</h4>
-                                <ul>
-                                    <li>1 gráfico = 1 mensaje</li>
-                                    <li>Títulos descriptivos</li>
-                                    <li>Ejes etiquetados</li>
-                                    <li>Fuente citada</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4>❌ Evitar</h4>
-                                <ul>
-                                    <li>Gráficos 3D</li>
-                                    <li>Muchos colores</li>
-                                    <li>Decoración sin función</li>
-                                    <li>Texto ilegible</li>
-                                </ul>
-                            </div>
+                        <p><strong>Análisis avanzado (si aplica):</strong></p>
+                        <ul>
+                            <li>Regresión lineal</li>
+                            <li>Prueba t / ANOVA</li>
+                            <li>Clustering</li>
+                        </ul>
+
+                        <h3>Paso 4: Visualización (1-2 días)</h3>
+                        
+                        <h4>Reglas de Oro</h4>
+                        <ul>
+                            <li>1 gráfico = 1 mensaje</li>
+                            <li>Títulos descriptivos</li>
+                            <li>Ejes etiquetados con unidades</li>
+                            <li>Fuente de datos citada</li>
+                            <li>Colores institucionales GMC</li>
+                            <li>Evitar gráficos 3D</li>
+                        </ul>
+
+                        <h4>Tipo de Gráfico según Dato</h4>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Tipo de Dato</th>
+                                    <th>Gráfico</th>
+                                </tr>
+                                <tr>
+                                    <td>Tendencia en tiempo</td>
+                                    <td>Línea</td>
+                                </tr>
+                                <tr>
+                                    <td>Comparación categorías</td>
+                                    <td>Barras</td>
+                                </tr>
+                                <tr>
+                                    <td>Proporción del total</td>
+                                    <td>Pastel (&lt;5 cat)</td>
+                                </tr>
+                                <tr>
+                                    <td>Relación 2 variables</td>
+                                    <td>Dispersión</td>
+                                </tr>
+                                <tr>
+                                    <td>Distribución valores</td>
+                                    <td>Histograma/Caja</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <h3>Métodos Disponibles</h3>
+                        <ul>
+                            <li>Análisis de bases de datos</li>
+                            <li>Encuestas estructuradas</li>
+                            <li>Modelación estadística</li>
+                            <li>Redes bayesianas</li>
+                            <li>Series de tiempo</li>
+                        </ul>
+
+                        <h3>Entregables</h3>
+                        <ul>
+                            <li>Tablas y gráficos</li>
+                            <li>Modelos predictivos</li>
+                            <li>Valores esperados</li>
+                            <li>Intervalos de confianza</li>
+                        </ul>
+
+                        <div class="alert">
+                            <strong>Ejemplo GMC:</strong><br>
+                            "¿Cuál es la pérdida esperada en valor si perdemos densidad optativa?"<br>
+                             Análisis histórico valores + Redes bayesianas + Cálculo valor esperado
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- P2: CUALITATIVO -->
+            <!-- PLAYBOOK 2 -->
             <div class="accordion-item" id="playbook-cualitativo">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <h4>🎤 Playbook 2: Cualitativo</h4>
-                    <span class="accordion-icon">▼</span>
+                    <h4>Playbook 2: Investigación Cualitativa</h4>
+                    <span class="accordion-icon"></span>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-body">
-                        <div class="alert alert-info">
-                            <strong>Usar cuando:</strong> Necesitas entender "por qué" o contexto
+                        <div class="alert alert-outline">
+                            <strong>Usar cuando:</strong> Fenómeno nuevo o poco entendido + necesitas "por qué"
                         </div>
 
-                        <h3>3 Métodos</h3>
-
-                        <h4>A. Entrevistas Semiestructuradas</h4>
+                        <h3>Cuándo Usar Cualitativo</h3>
+                        
+                        <h4>Contexto</h4>
                         <ul>
-                            <li>Duración: 45-60 minutos</li>
-                            <li>Muestra: 5-15 personas</li>
-                            <li>Grabar con permiso</li>
-                            <li>Transcribir y codificar</li>
+                            <li>Fenómeno nuevo o poco entendido</li>
+                            <li>Necesitas comprender "el por qué"</li>
+                            <li>No tienes hipótesis claras aún</li>
                         </ul>
+
+                        <h4>Objetivos</h4>
+                        <ul>
+                            <li>Explorar comportamientos</li>
+                            <li>Entender motivaciones</li>
+                            <li>Descubrir narrativas</li>
+                            <li>Capturar matices y contexto</li>
+                        </ul>
+
+                        <h3>3 Métodos Principales</h3>
+
+                        <h4>Método A: Entrevistas Semiestructuradas (2-3 semanas)</h4>
+                        
+                        <p><strong>Cuándo:</strong> Temas sensibles o profundidad individual</p>
+                        
+                        <p><strong>Proceso:</strong></p>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>Semana 1: Preparación</h4>
+                                <p>Diseñar guión + Seleccionar muestra (5-15) + Agendar</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Semana 2: Levantamiento</h4>
+                                <p>Conducir 45-60 min c/u + Grabar + Notas contexto</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Semana 3: Análisis</h4>
+                                <p>Transcribir + Codificar + Identificar temas</p>
+                            </div>
+                        </div>
+
+                        <h4>Estructura del Guión</h4>
+                        <ol>
+                            <li><strong>Introducción (5 min):</strong> Presentación, propósito, consentimiento, grabar</li>
+                            <li><strong>Warm-up (5 min):</strong> Pregunta general romper hielo</li>
+                            <li><strong>Bloque 1 (20 min):</strong> Tema A - pregunta principal + follow-ups</li>
+                            <li><strong>Bloque 2 (20 min):</strong> Tema B</li>
+                            <li><strong>Cierre (10 min):</strong> ¿Algo más? + Agradecer</li>
+                        </ol>
 
                         <h4>Técnicas de Sondeo</h4>
                         <div class="table-responsive">
@@ -1002,170 +928,524 @@ Acciones:
                                     <th>Técnica</th>
                                 </tr>
                                 <tr>
-                                    <td>Superficial</td>
-                                    <td>"Cuéntame más"</td>
+                                    <td>Respuesta superficial</td>
+                                    <td>"Cuéntame más sobre eso"</td>
                                 </tr>
                                 <tr>
                                     <td>Necesitas ejemplo</td>
-                                    <td>"¿Ejemplo específico?"</td>
+                                    <td>"¿Puedes darme un ejemplo específico?"</td>
                                 </tr>
                                 <tr>
-                                    <td>Clarificar</td>
-                                    <td>"¿Qué significa [X]?"</td>
+                                    <td>Clarificar significado</td>
+                                    <td>"¿Qué quieres decir con [palabra]?"</td>
                                 </tr>
                                 <tr>
-                                    <td>Emoción</td>
-                                    <td>"¿Cómo te sentiste?"</td>
+                                    <td>Profundizar emoción</td>
+                                    <td>"¿Cómo te hizo sentir?"</td>
+                                </tr>
+                                <tr>
+                                    <td>Explorar proceso</td>
+                                    <td>"¿Y luego qué pasó?"</td>
                                 </tr>
                                 <tr>
                                     <td>Silencio</td>
-                                    <td>Espera 5 seg, NO llenes</td>
+                                    <td>Espera 5 seg - NO llenes inmediato</td>
                                 </tr>
                             </table>
                         </div>
 
-                        <h4>B. Grupos Focales</h4>
+                        <h4>Codificación Rápida</h4>
+                        <p>Tabla en Excel: Cita textual | Código 1 | Código 2 | Tema</p>
+                        <ol>
+                            <li>Leer todas las citas del mismo código</li>
+                            <li>¿Qué patrón emerge?</li>
+                            <li>Nombrar tema (1-3 palabras)</li>
+                        </ol>
+
+                        <h4>Método B: Grupos Focales (90-120 min)</h4>
+                        
+                        <p><strong>Cuándo:</strong> Temas no sensibles + observar interacción grupal</p>
+                        
+                        <p><strong>Configuración:</strong></p>
                         <ul>
                             <li>6-10 participantes</li>
-                            <li>90-120 minutos</li>
-                            <li>Moderador + observador</li>
-                            <li>Mesa redonda</li>
+                            <li>Sala mesa redonda</li>
+                            <li>Grabadora + Snacks</li>
+                            <li>Moderador + Observador</li>
                         </ul>
 
-                        <div class="alert alert-success">
-                            <strong>Reglas:</strong> No hay respuestas correctas • Todos valiosos • Uno habla a la vez • Confidencialidad
+                        <h4>Estructura</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>0-10 min: Bienvenida</h4>
+                                <p>Consentimiento + Reglas básicas</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>10-30 min: Warm-up</h4>
+                                <p>Presentaciones + Pregunta general</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>30-80 min: Discusión</h4>
+                                <p>3-4 temas con provocaciones</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>80-90 min: Cierre</h4>
+                                <p>Resumen + Agradecimientos</p>
+                            </div>
                         </div>
 
-                        <h4>C. Observación Etnográfica</h4>
+                        <h4>Reglas Básicas</h4>
                         <ul>
-                            <li><strong>No participante:</strong> Solo observar</li>
-                            <li><strong>Participante:</strong> Involucrarse</li>
+                            <li>No hay respuestas correctas/incorrectas</li>
+                            <li>Todos los puntos de vista valiosos</li>
+                            <li>Una persona habla a la vez</li>
+                            <li>Celulares en silencio</li>
+                            <li>Lo que se dice aquí, queda aquí</li>
                         </ul>
+
+                        <h4>Rol Moderador</h4>
+                        <p><strong>HACER:</strong></p>
+                        <ul>
+                            <li>Mantener enfoque en temas</li>
+                            <li>Invitar a callados: "Juan, ¿qué opinas?"</li>
+                            <li>Controlar dominantes: "Gracias María, ahora escuchemos..."</li>
+                            <li>Sondear: "¿Por qué?" "¿Alguien piensa diferente?"</li>
+                        </ul>
+
+                        <p><strong>EVITAR:</strong></p>
+                        <ul>
+                            <li>Dar tu opinión</li>
+                            <li>Permitir que 2-3 dominen</li>
+                            <li>Juzgar respuestas</li>
+                        </ul>
+
+                        <h4>Método C: Observación Etnográfica</h4>
+                        
+                        <p><strong>Cuándo:</strong> Capturar comportamiento REAL (no lo que dicen)</p>
+
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                    <th>Ejemplo GMC</th>
+                                </tr>
+                                <tr>
+                                    <td>No participante</td>
+                                    <td>Solo observar sin interactuar</td>
+                                    <td>Sentarse en centro comercial observar flujos</td>
+                                </tr>
+                                <tr>
+                                    <td>Participante</td>
+                                    <td>Involucrarse en actividad</td>
+                                    <td>Trabajar un día como vendedor</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <h4>Protocolo</h4>
+                        <p><strong>Notas de campo:</strong></p>
+                        <ul>
+                            <li>Fecha/hora/ubicación/observador</li>
+                            <li>Descripción densa (quiénes/qué/cómo/contexto)</li>
+                            <li>Patrones observados</li>
+                            <li>Preguntas que surgen</li>
+                        </ul>
+
+                        <p><strong>Dónde posicionarse:</strong></p>
+                        <ul>
+                            <li>Puntos alto tráfico (entradas, intersecciones)</li>
+                            <li>Línea visión amplia</li>
+                            <li>Discreto</li>
+                        </ul>
+
+                        <p><strong>Cuánto tiempo:</strong></p>
+                        <ul>
+                            <li>Mínimo: 2 horas</li>
+                            <li>Ideal: 4-6 horas diferentes momentos</li>
+                            <li>Óptimo: Varios días (capturar variación)</li>
+                        </ul>
+
+                        <h3>Template Entrega</h3>
+                        <ul>
+                            <li><strong>Pregunta:</strong> ¿Qué exploramos?</li>
+                            <li><strong>Método:</strong> Tipo + Perfil participantes + Período</li>
+                            <li><strong>Temas identificados:</strong> Nombre, descripción, citas representativas</li>
+                            <li><strong>Insights principales</strong></li>
+                            <li><strong>Implicaciones GMC</strong></li>
+                            <li><strong>Anexo:</strong> Transcripciones completas</li>
+                        </ul>
+
+                        <div class="alert">
+                            <strong>Ejemplo GMC:</strong><br>
+                            "¿Por qué los residentes de San Pedro prefieren ciertos desarrollos?"<br>
+                             Entrevistas n=20 + Observación showrooms + Análisis testimonios
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- P3: MIXTO -->
+            <!-- PLAYBOOK 3 -->
             <div class="accordion-item" id="playbook-mixto">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <h4>🔄 Playbook 3: Mixto</h4>
-                    <span class="accordion-icon">▼</span>
+                    <h4>Playbook 3: Investigación Mixta</h4>
+                    <span class="accordion-icon"></span>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-body">
-                        <div class="alert alert-info">
+                        <div class="alert alert-outline">
                             <strong>Usar cuando:</strong> Pregunta compleja requiere números Y contexto
                         </div>
 
-                        <h3>Principio</h3>
+                        <h3>Principio: Lo Cualitativo Explica lo Cuantitativo</h3>
+
                         <div class="code-block">
-CUANTI → Identifica patrón
-   ↓
-CUALI → Explica patrón
-   ↓
-TRIANGULACIÓN → Hallazgo robusto
+CUANTITATIVO (¿QUÉ?)
+        
+   Identifica patrón
+        
+CUALITATIVO (¿POR QUÉ?)
+        
+   Explica patrón
+        
+   TRIANGULACIÓN
+        
+   Hallazgo robusto</div>
+
+                        <h3>3 Estrategias de Integración</h3>
+
+                        <h4>Estrategia A: Secuencial Explicativa (4-7 semanas)</h4>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>Fase 1: Cuanti (2-3 sem)</h4>
+                                <p>Identificar patrones/correlaciones/tendencias</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 2: Cuali (2-3 sem)</h4>
+                                <p>Explicar los patrones encontrados</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 3: Integración (1 sem)</h4>
+                                <p>Triangular hallazgos</p>
+                            </div>
                         </div>
 
-                        <h3>3 Estrategias</h3>
+                        <div class="alert">
+                            <strong>Ejemplo:</strong><br>
+                            <strong>CUANTI:</strong> Ocupación en centros con >30% F&B es 12 pts mayor<br>
+                            <strong>CUALI:</strong> Entrevistas revelan "busco experiencia social"<br>
+                            <strong>INTEGRACIÓN:</strong> "F&B ancla tráfico porque redefine centros como destinos sociales"
+                        </div>
+
+                        <h4>Estrategia B: Secuencial Exploratoria (4-7 semanas)</h4>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>Fase 1: Cuali (2-3 sem)</h4>
+                                <p>Explorar fenómeno, identificar variables</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 2: Cuanti (2-3 sem)</h4>
+                                <p>Medir variables identificadas</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 3: Integración (1 sem)</h4>
+                                <p>Validar/refutar hipótesis emergentes</p>
+                            </div>
+                        </div>
+
+                        <div class="alert">
+                            <strong>Ejemplo:</strong><br>
+                            <strong>CUALI:</strong> Entrevistas sugieren "cercanía a casa factor clave"<br>
+                            <strong>CUANTI:</strong> Correlación distancia vs frecuencia: r=-0.65<br>
+                            <strong>INTEGRACIÓN:</strong> "Confirmado: visitantes priorizan proximidad sobre variedad"
+                        </div>
+
+                        <h4>Estrategia C: Convergente (4-5 semanas)</h4>
+                        
+                        <p><strong>Proceso:</strong></p>
                         <ol>
-                            <li><strong>Secuencial Explicativa:</strong> Primero cuanti, luego cuali</li>
-                            <li><strong>Secuencial Exploratoria:</strong> Primero cuali, luego cuanti</li>
-                            <li><strong>Convergente:</strong> Paralelo, luego comparar</li>
+                            <li>Cuanti + Cuali en paralelo (3-4 sem)</li>
+                            <li>Comparar resultados (1 sem)</li>
+                            <li>¿Convergen?  Hallazgo robusto</li>
+                            <li>¿Divergen?  Explorar contradicción</li>
                         </ol>
 
-                        <div class="alert alert-success">
+                        <div class="alert">
                             <strong>Ejemplo:</strong><br>
-                            CUANTI: Ocupación +12pts con >30% F&B<br>
-                            CUALI: "Busco experiencia social"<br>
-                            SÍNTESIS: F&B ancla nueva dinámica
+                            <strong>CUANTI:</strong> Datos muestran baja afluencia sábados PM<br>
+                            <strong>CUALI:</strong> Entrevistas dicen "voy sábados tarde"<br>
+                            <strong>CONTRADICCIÓN:</strong> Visitantes creen van tarde pero realidad van mañana (percepción vs realidad)
                         </div>
 
-                        <h3>Matriz Triangulación</h3>
+                        <h3>Matriz de Triangulación (Herramienta Clave)</h3>
+                        
                         <div class="table-responsive">
                             <table>
                                 <tr>
                                     <th>Hallazgo</th>
-                                    <th>Cuanti</th>
-                                    <th>Cuali</th>
+                                    <th>CUANTI</th>
+                                    <th>CUALI</th>
+                                    <th>Converge</th>
                                     <th>Confianza</th>
                                 </tr>
                                 <tr>
-                                    <td>F&B ↑ afluencia</td>
-                                    <td>✅ r=0.72</td>
-                                    <td>✅ 9/12</td>
-                                    <td><span class="badge badge-success">ALTA</span></td>
+                                    <td>F&B aumenta afluencia</td>
+                                    <td>r=0.72</td>
+                                    <td>9/12 mencionan</td>
+                                    <td>SÍ</td>
+                                    <td><span class="badge badge-primary">ALTA</span></td>
                                 </tr>
                                 <tr>
-                                    <td>Jóvenes: experiencias</td>
-                                    <td>❌ Sin data</td>
-                                    <td>✅ Emergente</td>
-                                    <td><span class="badge badge-warning">MEDIA</span></td>
+                                    <td>Jóvenes prefieren experiencias</td>
+                                    <td> Sin data</td>
+                                    <td>Tema emergente</td>
+                                    <td>Parcial</td>
+                                    <td><span class="badge">MEDIA</span></td>
                                 </tr>
                             </table>
                         </div>
+
+                        <p><strong>Interpretación:</strong></p>
+                        <ul>
+                            <li><strong>Convergen</strong> (3 fuentes incluyendo 1 cuanti)  ALTA confianza, proceder</li>
+                            <li><strong>Divergen</strong>  Analizar por qué hay diferencia</li>
+                            <li><strong>Solo 1 método</strong>  MEDIA/BAJA, validar con más data</li>
+                        </ul>
+
+                        <h3>Template Entrega Mixta</h3>
+                        <ul>
+                            <li><strong>Pregunta</strong></li>
+                            <li><strong>Diseño:</strong> Estrategia + Fase cuanti + Fase cuali</li>
+                            <li><strong>Hallazgos cuantitativos:</strong> Tablas/gráficos/estadísticas</li>
+                            <li><strong>Hallazgos cualitativos:</strong> Temas/citas/narrativas</li>
+                            <li><strong>Integración triangulación:</strong>
+                                <ul>
+                                    <li>Hallazgo integrado</li>
+                                    <li>Evidencia cuanti</li>
+                                    <li>Evidencia cuali</li>
+                                    <li>Interpretación</li>
+                                    <li>Nivel confianza (ALTA/MEDIA/BAJA)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Implicaciones GMC</strong></li>
+                        </ul>
                     </div>
                 </div>
             </div>
 
-            <!-- P4: PROSPECTIVO -->
+            <!-- PLAYBOOK 4 -->
             <div class="accordion-item" id="playbook-prospectivo">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <h4>🔮 Playbook 4: Prospectivo</h4>
-                    <span class="accordion-icon">▼</span>
+                    <h4>Playbook 4: Investigación Prospectiva</h4>
+                    <span class="accordion-icon"></span>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-body">
-                        <div class="alert alert-info">
+                        <div class="alert alert-outline">
                             <strong>Usar cuando:</strong> Horizonte >5 años + alta incertidumbre
                         </div>
 
-                        <h3>2 Fases</h3>
+                        <h3>Proceso de 2 Fases</h3>
 
-                        <h4>Fase 1: Horizon Scanning (STEEP)</h4>
-                        <ul>
-                            <li><strong>S</strong>ocial: Demografía, valores</li>
-                            <li><strong>T</strong>ecnológico: Innovaciones</li>
-                            <li><strong>E</strong>conómico: Modelos negocio</li>
-                            <li><strong>E</strong>cológico: Sostenibilidad</li>
-                            <li><strong>P</strong>olítico: Regulación</li>
-                        </ul>
-
-                        <h4>Matriz Priorización</h4>
-                        <div class="code-block">
-  IMPACTO: Alto
-       │
-   ────┼────
-       │
-Baja │🔔│🚨│ Alta
-PROB │  │  │ PROB
-   ──┼────┤
-   ❌│📊│
-   ──┴────┘
-     Bajo
-
-🚨 Actuar ya
-📊 Investigar
-🔔 Monitorear
-❌ Ignorar
+                        <div class="process-flow">
+                            <div class="process-step">
+                                <div class="number">1</div>
+                                <h4>Horizon Scanning</h4>
+                                <p>Identificar señales</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="number">2</div>
+                                <h4>Escenarios 2×2</h4>
+                                <p>Articular futuros</p>
+                            </div>
                         </div>
 
-                        <h4>Fase 2: Escenarios 2×2</h4>
-                        <ol>
-                            <li>Identificar 2 incertidumbres críticas</li>
-                            <li>Construir matriz</li>
-                            <li>Desarrollar 4 narrativas</li>
-                            <li>Extraer acciones robustas/contingentes</li>
-                        </ol>
+                        <h3>Fase 1: Horizon Scanning (2-3 semanas)</h3>
+
+                        <p><strong>Objetivo:</strong> Detectar señales tempranas de cambio</p>
+
+                        <h4>Paso 1: Definir ámbitos STEEP</h4>
+                        <ul>
+                            <li><strong>S</strong>ocial: Demografía, valores, estilos vida</li>
+                            <li><strong>T</strong>ecnológico: Innovaciones, plataformas, herramientas</li>
+                            <li><strong>E</strong>conómico: Modelos negocio, consumo, inversión</li>
+                            <li><strong>E</strong>cológico: Clima, recursos, sostenibilidad</li>
+                            <li><strong>P</strong>olítico: Regulación, políticas públicas, geopolítica</li>
+                        </ul>
+
+                        <h4>Paso 2: Identificar fuentes</h4>
+                        <ul>
+                            <li><strong>General:</strong> MIT Tech Review, WGSN, Euromonitor</li>
+                            <li><strong>Inmobiliario:</strong> ULI, CBRE, JLL</li>
+                            <li><strong>Retail:</strong> NRF, RetailDive, McKinsey</li>
+                            <li><strong>México:</strong> Economista, Expansión, Forbes</li>
+                            <li><strong>Prospectiva:</strong> Institute for the Future, Copenhagen Institute</li>
+                        </ul>
+
+                        <h4>Paso 3: Capturar señales (Ficha por señal)</h4>
+                        <ul>
+                            <li><strong>Título</strong></li>
+                            <li><strong>Fecha detección</strong></li>
+                            <li><strong>Fuente + link</strong></li>
+                            <li><strong>Descripción:</strong> 2-3 líneas ¿qué pasa?</li>
+                            <li><strong>Ámbito STEEP</strong></li>
+                            <li><strong>Nivel desarrollo:</strong>
+                                <ul>
+                                    <li>Señal débil (&lt;5 menciones)</li>
+                                    <li>Tendencia emergente (varios casos)</li>
+                                    <li>Tendencia consolidada (mainstream)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Impacto GMC:</strong>
+                                <ul>
+                                    <li>Alto (podría cambiar modelo negocio)</li>
+                                    <li>Medio (requiere ajustes)</li>
+                                    <li>Bajo (informativo)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Horizonte:</strong> 1-3 / 3-5 / 5-10 / >10 años</li>
+                            <li><strong>Implicación:</strong> ¿Qué significa para nosotros?</li>
+                        </ul>
+
+                        <h4>Paso 4: Clasificar señales - Matriz Priorización</h4>
 
                         <div class="code-block">
-    DISCRETO
-        │
-    ────┼────
-EXCLUSIVO│ESC3│ESC4
-    ────┼────
-ACCESIBLE│ESC1│ESC2
-    ────┴────
-      VISIBLE
+      IMPACTO GMC: Alto
+           |
+   ────────┼────────
+           |
+Baja |   |    | Alta
+PROB | MON | ACT  | PROB
+     ├────┼──────┤
+     |   |   |
+     └────┴──────┘
+        Bajo
+
+ Actuar ya
+Investigar (wildcards)
+ Monitorear
+ Ignorar</div>
+
+                        <h3>Fase 2: Construcción Escenarios 2×2 (3-4 semanas)</h3>
+
+                        <p><strong>Objetivo:</strong> Articular 4 futuros plausibles</p>
+
+                        <h4>Paso 1: Identificar incertidumbres críticas</h4>
+                        
+                        <p><strong>Workshop (3 hrs):</strong></p>
+                        <ol>
+                            <li><strong>Listar incertidumbres (60 min):</strong> Cada participante propone 5</li>
+                            <li><strong>Votar (30 min):</strong> Matriz impacto (1-10) vs incertidumbre (1-10)</li>
+                            <li><strong>Seleccionar ejes (30 min):</strong> Las 2 variables en cuadrante superior derecho</li>
+                            <li><strong>Bosquejar escenarios (60 min):</strong> ¿Qué pasaría si X alto Y bajo?</li>
+                        </ol>
+
+                        <h4>Paso 2: Construir matriz 2×2</h4>
+
+                        <div class="code-block">
+        DISCRETO
+            |
+    ────────┼────────
+            |
+EXCLUSIVO│ ESC 3  │ ESC 4
+         ├────────┼────────
+ACCESIBLE│ ESC 1  │ ESC 2
+         └────────┴────────
+           VISIBLE</div>
+
+                        <h4>Paso 3: Desarrollar narrativas (por cada escenario)</h4>
+                        
+                        <ul>
+                            <li><strong>Nombre evocativo</strong></li>
+                            <li><strong>Año horizonte</strong></li>
+                            <li><strong>¿Cómo llegamos aquí?</strong> Narrativa 3-5 párrafos evolución</li>
+                            <li><strong>Características clave:</strong> Bullets</li>
+                            <li><strong>Implicaciones GMC:</strong>
+                                <ul>
+                                    <li>Oportunidades (2-3 bullets)</li>
+                                    <li>Riesgos (2-3 bullets)</li>
+                                    <li>Acciones robustas (qué hacer independiente escenario)</li>
+                                    <li>Acciones contingentes (qué hacer solo si este escenario)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Señales tempranas:</strong> ¿Cómo sabemos vamos hacia este?</li>
+                        </ul>
+
+                        <h4>Paso 4: Extraer implicaciones - Matriz Acciones</h4>
+
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Acción</th>
+                                    <th>Esc 1</th>
+                                    <th>Esc 2</th>
+                                    <th>Esc 3</th>
+                                    <th>Esc 4</th>
+                                    <th>Tipo</th>
+                                </tr>
+                                <tr>
+                                    <td>Diversificar portafolio</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td><span class="badge badge-primary">ROBUSTA</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Invertir en experiencias</td>
+                                    <td>✅</td>
+                                    <td>✅</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td><span class="badge">CONTINGENTE</span></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <p><strong>Interpretación:</strong></p>
+                        <ul>
+                            <li><strong>Acciones robustas</strong> (en todos)  Implementar ya</li>
+                            <li><strong>Acciones contingentes</strong> (solo algunos)  Preparar playbook, monitorear señales</li>
+                        </ul>
+
+                        <h3>Template Entrega Prospectiva</h3>
+                        <ul>
+                            <li><strong>Pregunta:</strong> ¿Qué futuro(s) exploramos?</li>
+                            <li><strong>Señales escaneadas:</strong>
+                                <ul>
+                                    <li>Total: n</li>
+                                    <li>Por ámbito STEEP</li>
+                                    <li>Señales prioritarias (actuar ya / investigar)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Ejes de incertidumbre:</strong>
+                                <ul>
+                                    <li>Eje X: Nombre (valor bajo ↔ alto)</li>
+                                    <li>Eje Y: Nombre (valor bajo ↔ alto)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Escenarios</strong> (4 bloques):
+                                <ul>
+                                    <li>Nombre</li>
+                                    <li>Narrativa (3 párrafos)</li>
+                                    <li>Implicaciones (bullets)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Acciones estratégicas:</strong>
+                                <ul>
+                                    <li>Robustas: Hacer independiente futuro</li>
+                                    <li>Contingentes: Preparar según señales</li>
+                                </ul>
+                            </li>
+                            <li><strong>Sistema monitoreo:</strong> ¿Qué señales monitorear?</li>
+                        </ul>
+
+                        <div class="alert">
+                            <strong>Ejemplo GMC:</strong><br>
+                            "¿Cómo evolucionará el consumo de lujo en México 2045?"<br>
+                             Horizon Scanning STEEP + 4 escenarios (Visibilidad × Exclusividad)
                         </div>
                     </div>
                 </div>
@@ -1175,74 +1455,115 @@ ACCESIBLE│ESC1│ESC2
         <!-- CASOS -->
         <div id="casos" class="section">
             <div class="card">
-                <h2>🎯 Casos de Estudio</h2>
-                <p>Proyectos reales ejecutados</p>
+                <h2>Casos de Estudio GMC</h2>
+                <p>Proyectos reales ejecutados por Prospectiva</p>
             </div>
 
             <div class="accordion-item" id="caso-densidad">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <h4>⚖️ Densidad Optativa ZUL</h4>
-                    <span class="accordion-icon">▼</span>
+                    <h4>Densidad Optativa ZUL - Redes Bayesianas</h4>
+                    <span class="accordion-icon"></span>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-body">
-                        <span class="badge badge-primary">Redes Bayesianas</span>
-                        <span class="badge badge-warning">3 semanas</span>
-                        <span class="badge badge-success">Estratégica</span>
-
-                        <h3>Contexto</h3>
-                        <div class="alert alert-danger">
-                            Cambio regulatorio amenaza densidad optativa. Impacto >$2,000M
+                        <div style="margin-bottom: 1rem;">
+                            <span class="badge badge-primary">Estratégica</span>
+                            <span class="badge badge-primary">Redes Bayesianas</span>
+                            <span class="badge">3 semanas</span>
                         </div>
 
-                        <h3>Hallazgos</h3>
+                        <h3>Contexto</h3>
+                        <div class="alert">
+                            Cambio regulatorio amenaza eliminar densidad optativa.<br>
+                            Decisión crítica con impacto >$2,000 mdp
+                        </div>
+
+                        <h3>Metodología: Enfoque Mixto</h3>
+
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h4>Fase 1: Scenario Sprint (2 días)</h4>
+                                <p>Participantes: Directores GMC + GMD<br>
+                                Output: 3 opciones identificadas (A, B, C)</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 2: Levantamiento (1 semana)</h4>
+                                <p>Data interna: Valores, fees, flujos, deuda<br>
+                                Data externa: Periódico Oficial, reglamentos<br>
+                                Entrevistas: Edmundo, Germán, Francisco, Dorely, Raúl</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 3: Modelación (1.5 semanas)</h4>
+                                <p>Software: Hugin Expert<br>
+                                3 redes bayesianas (1 por opción)<br>
+                                Variables: Probabilidades, costos, tiempo</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>Fase 4: Síntesis (0.5 semanas)</h4>
+                                <p>Comparativa de opciones<br>
+                                Identificación de óptima</p>
+                            </div>
+                        </div>
+
+                        <h3>Hallazgos Clave</h3>
                         <div class="table-responsive">
                             <table>
                                 <tr>
                                     <th>Opción</th>
-                                    <th>Valor</th>
-                                    <th>Pérdida</th>
+                                    <th>Valor Esperado</th>
+                                    <th>Pérdida Esperada</th>
+                                    <th>Resultado</th>
                                 </tr>
-                                <tr>
+                                <tr style="background: #f5f5f5;">
                                     <td><strong>A: Negociar 50%</strong></td>
-                                    <td>$29,040M</td>
-                                    <td>-$1,392M</td>
+                                    <td>$29,040 mdp</td>
+                                    <td>-$1,392 mdp</td>
+                                    <td><span class="badge badge-primary">ÓPTIMA</span></td>
                                 </tr>
                                 <tr>
                                     <td>B: Desistir</td>
-                                    <td>$28,640M</td>
-                                    <td>-$1,792M</td>
+                                    <td>$28,640 mdp</td>
+                                    <td>-$1,792 mdp</td>
+                                    <td>—</td>
                                 </tr>
                                 <tr>
                                     <td>C: Legal (12m)</td>
-                                    <td>$28,309M</td>
-                                    <td>-$2,123M</td>
+                                    <td>$28,309 mdp</td>
+                                    <td>-$2,123 mdp</td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td>C: Legal (30m)</td>
+                                    <td>$28,026 mdp</td>
+                                    <td>-$2,406 mdp</td>
+                                    <td>—</td>
                                 </tr>
                             </table>
                         </div>
 
-                        <div class="alert alert-success">
-                            <strong>Decisión:</strong> Opción A minimiza pérdida esperada
-                        </div>
-
                         <h3>Aprendizajes</h3>
-                        <div class="grid" style="grid-template-columns: 1fr 1fr;">
-                            <div>
-                                <h4>✅ Funcionó</h4>
-                                <ul>
-                                    <li>Scenario Sprint rápido</li>
-                                    <li>Bayesianas cuantifican</li>
-                                    <li>Transparencia → confianza</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4>⚠️ Mejorar</h4>
-                                <ul>
-                                    <li>Método costos reputacionales</li>
-                                    <li>Repo benchmarks</li>
-                                    <li>Templates bayesianos</li>
-                                </ul>
-                            </div>
+                        
+                        <h4>Qué funcionó</h4>
+                        <ul>
+                            <li>Scenario Sprint generó consenso rápido en probabilidades</li>
+                            <li>Redes bayesianas cuantificaron incertidumbre efectivamente</li>
+                            <li>Transparencia metodológica generó confianza en dirección</li>
+                        </ul>
+
+                        <h4>⚠️ Qué mejorar</h4>
+                        <ul>
+                            <li>Necesitamos método estándar para costos reputacionales</li>
+                            <li>Crear repositorio de benchmarks de valores inmobiliarios</li>
+                            <li>Desarrollar templates de redes bayesianas para proyectos similares</li>
+                        </ul>
+
+                        <h3>Replicabilidad</h3>
+                        <div class="alert">
+                            <strong>Usar este enfoque cuando:</strong><br>
+                            • Decisión crítica (>$1,000 mdp)<br>
+                            • Múltiples opciones con incertidumbre<br>
+                            • Costos/beneficios probabilísticos<br>
+                            • Timeline variable es factor
                         </div>
                     </div>
                 </div>
@@ -1250,40 +1571,55 @@ ACCESIBLE│ESC1│ESC2
 
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <h4>💎 Lujo México 2045</h4>
-                    <span class="accordion-icon">▼</span>
+                    <h4>Lujo México 2045 - Foresight</h4>
+                    <span class="accordion-icon"></span>
                 </div>
                 <div class="accordion-content">
                     <div class="accordion-body">
-                        <span class="badge badge-primary">Foresight</span>
-                        <span class="badge badge-warning">3 meses</span>
+                        <div style="margin-bottom: 1rem;">
+                            <span class="badge badge-primary">Estratégica</span>
+                            <span class="badge badge-primary">Foresight</span>
+                            <span class="badge">3 meses</span>
+                        </div>
 
-                        <h3>4 Escenarios</h3>
+                        <h3>4 Escenarios Generados (2025-2045)</h3>
+                        
                         <div class="grid">
                             <div class="grid-item">
-                                <h4>1. Transparente</h4>
-                                <p>2030: Visible + Exclusivo</p>
+                                <h4>1. Lujo Transparente</h4>
+                                <p>2030: Visible + Exclusivo<br>
+                                Blockchain, consumo consciente ostentoso</p>
                             </div>
                             <div class="grid-item">
-                                <h4>2. Híbrido</h4>
-                                <p>2035: Visible + Accesible</p>
+                                <h4>2. Híbrido Selecto</h4>
+                                <p>2035: Visible + Accesible<br>
+                                Personalización masiva, phygital</p>
                             </div>
                             <div class="grid-item">
                                 <h4>3. Unos Cuantos</h4>
-                                <p>2040: Discreto + Exclusivo</p>
+                                <p>2040: Discreto + Exclusivo<br>
+                                Microtribus, códigos silenciosos</p>
                             </div>
                             <div class="grid-item">
                                 <h4>4. Valor Esencial</h4>
-                                <p>2045: Discreto + Accesible</p>
+                                <p>2045: Discreto + Accesible<br>
+                                Experiencias > posesiones</p>
                             </div>
                         </div>
 
-                        <h3>Hallazgos</h3>
+                        <h3>Hallazgos Clave</h3>
                         <ul>
-                            <li>Transición: Ostentoso → Silencioso</li>
+                            <li>Transición: Ostentoso  Silencioso</li>
                             <li>Gen Z/Alpha: Valores > Logos</li>
-                            <li>Brecha aspiracional ↑</li>
-                            <li>Regulación → discreción</li>
+                            <li>Brecha aspiracional creciente</li>
+                            <li>Regulación anti-lavado empuja discreción</li>
+                        </ul>
+
+                        <h3>Impacto</h3>
+                        <ul>
+                            <li>Informó estrategia de posicionamiento nuevos desarrollos</li>
+                            <li>Generó conversación interna: "¿Qué significa lujo para GMC?"</li>
+                            <li>Se usa en pitches a inversionistas</li>
                         </ul>
                     </div>
                 </div>
@@ -1293,69 +1629,78 @@ ACCESIBLE│ESC1│ESC2
         <!-- TEMPLATES -->
         <div id="templates" class="section">
             <div class="card">
-                <h2>📝 Templates</h2>
+                <h2>Templates</h2>
                 
                 <div class="grid">
                     <div class="grid-item">
-                        <h4>📋 Brief</h4>
-                        <p>Define alcance</p>
+                        <h4>📋 Brief de Investigación</h4>
+                        <p>Define alcance y preguntas</p>
                     </div>
                     <div class="grid-item">
-                        <h4>📊 Plan</h4>
-                        <p>Arquitectura info</p>
+                        <h4>Plan de Investigación</h4>
+                        <p>Arquitectura de información</p>
                     </div>
                     <div class="grid-item">
-                        <h4>🎤 Guión</h4>
-                        <p>Entrevistas</p>
+                        <h4>Guión Entrevista</h4>
+                        <p>Estructura semiestructurada</p>
                     </div>
                     <div class="grid-item">
-                        <h4>🔮 Señal</h4>
-                        <p>Foresight</p>
+                        <h4>Ficha de Señal</h4>
+                        <p>Captura señales emergentes</p>
                     </div>
                     <div class="grid-item">
-                        <h4>📄 Reporte</h4>
-                        <p>Hallazgos completo</p>
+                        <h4>📄 Reporte Hallazgos</h4>
+                        <p>Estructura completa</p>
                     </div>
                     <div class="grid-item">
-                        <h4>📝 Memo</h4>
-                        <p>Proyectos tácticos</p>
+                        <h4>Memo Táctico</h4>
+                        <p>Proyectos 2-4 semanas</p>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h3>Estructura Reporte</h3>
+                <h3>Estructura del Reporte</h3>
                 <div class="timeline">
                     <div class="timeline-item">
                         <h4>1. Portada</h4>
+                        <p>Título, autores, fecha, clasificación</p>
                     </div>
                     <div class="timeline-item">
                         <h4>2. Resumen Ejecutivo</h4>
-                        <p>≤2 páginas</p>
+                        <p>≤2 páginas: Pregunta, metodología, hallazgos, recomendaciones</p>
                     </div>
                     <div class="timeline-item">
                         <h4>3. Introducción</h4>
+                        <p>Contexto, objetivos, alcance, limitaciones</p>
                     </div>
                     <div class="timeline-item">
                         <h4>4. Metodología</h4>
+                        <p>Fuentes, métodos, supuestos, criterios validación</p>
                     </div>
                     <div class="timeline-item">
                         <h4>5. Hallazgos</h4>
+                        <p>Organizados por tema con evidencia y visualizaciones</p>
                     </div>
                     <div class="timeline-item">
-                        <h4>6. Implicaciones</h4>
+                        <h4>6. Implicaciones Estratégicas</h4>
+                        <p>"So what?" para GMC - Riesgos y oportunidades</p>
                     </div>
                     <div class="timeline-item">
                         <h4>7. Recomendaciones</h4>
+                        <p>Accionables, priorizadas, con responsables</p>
                     </div>
                     <div class="timeline-item">
                         <h4>8. Discusión</h4>
+                        <p>Limitaciones, contradicciones, investigación futura</p>
                     </div>
                     <div class="timeline-item">
                         <h4>9. Conclusión</h4>
+                        <p>Síntesis de lo más importante</p>
                     </div>
                     <div class="timeline-item">
-                        <h4>10. Anexos</h4>
+                        <h4>10. Anexos + Referencias</h4>
+                        <p>Instrumentos, datos crudos, referencias APA</p>
                     </div>
                 </div>
             </div>
@@ -1364,11 +1709,12 @@ ACCESIBLE│ESC1│ESC2
         <!-- HERRAMIENTAS -->
         <div id="herramientas" class="section">
             <div class="card">
-                <h2>🛠️ Herramientas</h2>
+                <h2>Herramientas</h2>
             </div>
 
             <div class="card">
-                <h3>✅ Checklist Calidad</h3>
+                <h3>Checklist de Calidad</h3>
+                <p>Verificar ANTES de entregar:</p>
 
                 <h4>TRAZABILIDAD</h4>
                 <ul class="checklist">
@@ -1389,49 +1735,48 @@ ACCESIBLE│ESC1│ESC2
                 <h4>ACCIONABILIDAD</h4>
                 <ul class="checklist">
                     <li>Responde pregunta del brief</li>
-                    <li>Recomendaciones específicas</li>
+                    <li>Recomendaciones específicas (qué/quién/cuándo/cómo)</li>
                     <li>"So what" claro y explícito</li>
                     <li>Stakeholders pueden decidir</li>
                 </ul>
 
                 <h4>RIGOR</h4>
                 <ul class="checklist">
-                    <li>Metodología apropiada</li>
+                    <li>Metodología apropiada para pregunta</li>
                     <li>Análisis robusto sin saltos lógicos</li>
                     <li>Limitaciones declaradas</li>
-                    <li>Nivel confianza explícito</li>
+                    <li>Nivel confianza explícito por hallazgo</li>
                 </ul>
 
                 <h4>COMUNICACIÓN</h4>
                 <ul class="checklist">
                     <li>Resumen ejecutivo ≤2 páginas</li>
-                    <li>Visualizaciones claras</li>
+                    <li>Visualizaciones claras (títulos/ejes/fuente)</li>
                     <li>Tono apropiado audiencia</li>
-                    <li>Sin errores ortográficos</li>
+                    <li>Estructura estándar GMC</li>
+                    <li>Sin errores ortográficos/gramaticales</li>
                 </ul>
             </div>
 
             <div class="card">
-                <h3>Nomenclatura</h3>
-                <div class="code-block">
-[AAAA-MM]_[TIPO]_[TEMA]_[VERSION].ext
+                <h3>Nomenclatura de Archivos</h3>
+                <div class="code-block">[AAAA-MM]_[TIPO]_[TEMA]_[VERSION].ext
 
 Ejemplos:
-2025-02_REPORTE_Densidad-ZUL_v1.pdf
-2025-03_PRESENTACION_Retail_draft.pptx
-2025-01_DATOS_Ocupacion_final.xlsx
-                </div>
+2026-02_REPORTE_Densidad-ZUL_v1.pdf
+2026-03_PRESENTACION_Retail_draft.pptx
+2026-01_DATOS_Ocupacion_final.xlsx</div>
             </div>
 
             <div class="card">
-                <h3>Stack Tecnológico</h3>
+                <h3>Stack Tecnológico GMC</h3>
                 <div class="grid">
                     <div>
                         <h4>Cuantitativo</h4>
                         <ul>
                             <li>Excel</li>
                             <li>Power BI</li>
-                            <li>Python</li>
+                            <li>Python pandas</li>
                             <li>Hugin Expert</li>
                         </ul>
                     </div>
@@ -1441,6 +1786,7 @@ Ejemplos:
                             <li>NVivo</li>
                             <li>Atlas.ti</li>
                             <li>Otter.ai</li>
+                            <li>Excel (coding básico)</li>
                         </ul>
                     </div>
                     <div>
@@ -1454,7 +1800,7 @@ Ejemplos:
                     <div>
                         <h4>Colaboración</h4>
                         <ul>
-                            <li>Google WS</li>
+                            <li>Google Workspace</li>
                             <li>Microsoft 365</li>
                             <li>SharePoint</li>
                         </ul>
@@ -1466,27 +1812,28 @@ Ejemplos:
         <!-- RECURSOS -->
         <div id="recursos" class="section">
             <div class="card">
-                <h2>📖 Recursos</h2>
+                <h2>Recursos</h2>
                 
-                <h3>Bibliografía Clave</h3>
+                <h3>Bibliografía Esencial</h3>
                 <ul>
                     <li>Schwartz, P. (1991). <em>The Art of the Long View</em></li>
                     <li>Creswell, J. W. (2014). <em>Research Design</em></li>
                     <li>Hubbard, D. W. (2014). <em>How to Measure Anything</em></li>
                     <li>Saldaña, J. (2015). <em>Coding Manual</em></li>
+                    <li>Pearl, J. (2009). <em>Causality</em></li>
                 </ul>
 
                 <h3>Fuentes de Datos</h3>
                 <ul>
-                    <li><strong>INEGI:</strong> Datos oficiales (inegi.org.mx)</li>
-                    <li><strong>CONAPO:</strong> Demografía (gob.mx/conapo)</li>
-                    <li><strong>Banxico:</strong> Económicos (banxico.org.mx)</li>
-                    <li><strong>AMPI:</strong> Inmobiliario (ampi.mx)</li>
+                    <li><strong>INEGI:</strong> inegi.org.mx</li>
+                    <li><strong>CONAPO:</strong> gob.mx/conapo</li>
+                    <li><strong>Banxico:</strong> banxico.org.mx</li>
+                    <li><strong>AMPI:</strong> ampi.mx</li>
                 </ul>
             </div>
 
             <div class="card">
-                <h3>🎯 KPIs Año 1</h3>
+                <h3>KPIs Año 1</h3>
                 <div class="table-responsive">
                     <table>
                         <tr>
@@ -1524,23 +1871,21 @@ Ejemplos:
 
     </div>
 
-    <!-- QUICK MENU -->
     <div class="quick-access">
         <div class="quick-menu" id="quickMenu">
-            <div class="quick-menu-item" onclick="showSection('inicio'); toggleQuickMenu()">🏠 Inicio</div>
-            <div class="quick-menu-item" onclick="showPlaybook('cuantitativo'); toggleQuickMenu()">📊 Cuantitativo</div>
-            <div class="quick-menu-item" onclick="showPlaybook('cualitativo'); toggleQuickMenu()">🎤 Cualitativo</div>
-            <div class="quick-menu-item" onclick="showPlaybook('mixto'); toggleQuickMenu()">🔄 Mixto</div>
-            <div class="quick-menu-item" onclick="showPlaybook('prospectivo'); toggleQuickMenu()">🔮 Prospectivo</div>
+            <div class="quick-menu-item" onclick="showSection('inicio'); toggleQuickMenu()">Inicio</div>
+            <div class="quick-menu-item" onclick="showPlaybook('cuantitativo'); toggleQuickMenu()">Cuantitativo</div>
+            <div class="quick-menu-item" onclick="showPlaybook('cualitativo'); toggleQuickMenu()">Cualitativo</div>
+            <div class="quick-menu-item" onclick="showPlaybook('mixto'); toggleQuickMenu()">Mixto</div>
+            <div class="quick-menu-item" onclick="showPlaybook('prospectivo'); toggleQuickMenu()">Prospectivo</div>
             <div class="quick-menu-item" onclick="scrollToTop(); toggleQuickMenu()">⬆️ Arriba</div>
         </div>
-        <button class="quick-btn" onclick="toggleQuickMenu()">☰</button>
+        <button class="quick-btn" onclick="toggleQuickMenu()">MENU</button>
     </div>
 
-    <!-- FOOTER -->
     <div class="footer">
         <p><strong>Protocolo de Investigación GMC</strong></p>
-        <p>v1.0 | Febrero 2025</p>
+        <p>v1.0 | Febrero 2026</p>
     </div>
 
     <script>
@@ -1607,12 +1952,6 @@ Ejemplos:
             if (quickAccess && !quickAccess.contains(event.target) && quickMenu && quickMenu.classList.contains('active')) {
                 quickMenu.classList.remove('active');
             }
-        });
-
-        // Prevenir errores en Notion iframe
-        window.addEventListener('error', function(e) {
-            console.log('Error handled:', e.message);
-            return true;
         });
     </script>
 
