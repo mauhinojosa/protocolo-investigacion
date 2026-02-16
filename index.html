@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Investigación GMC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --dark-gray: #2d3748;
+            --medium-gray: #4a5568;
+            --light-gray: #cbd5e0;
+            --lighter-gray: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: var(--white);
+            /* Optimizado para iframe */
+            overflow-x: hidden;
+        }
+
+        /* HEADER - Más compacto para Notion */
+        .header {
+            background: var(--black);
+            color: white;
+            padding: 1.5rem 1rem;
+            border-bottom: 3px solid var(--dark-gray);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* NAVIGATION - Sticky optimizado */
+        .nav {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--black);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            padding: 0;
+            overflow-x: auto;
+            /* Ocultar scrollbar pero mantener funcionalidad */
+            scrollbar-width: thin;
+            scrollbar-color: var(--light-gray) transparent;
+        }
+
+        .nav-content::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .nav-content::-webkit-scrollbar-thumb {
+            background: var(--light-gray);
+            border-radius: 2px;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-right: 1px solid var(--light-gray);
+            background: white;
+            color: var(--dark-gray);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover {
+            background: var(--lighter-gray);
+            color: var(--black);
+        }
+
+        .nav-btn.active {
+            background: var(--black);
+            color: white;
+        }
+
+        /* CONTAINER - Ajustado para Notion */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* CARDS - Más compactos */
+        .card {
+            background: white;
+            border: 2px solid var(--black);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 6px 6px 0 var(--black);
+            transform: translate(-3px, -3px);
+        }
+
+        .card h2 {
+            color: var(--black);
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+            border-bottom: 3px solid var(--black);
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            color: var(--dark-gray);
+            margin-top: 1.25rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card h4 {
+            color: var(--dark-gray);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-item {
+            background: white;
+            padding: 1.25rem;
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .grid-item:hover {
+            background: var(--black);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .grid-item h4 {
+            color: inherit;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            margin-top: 0;
+        }
+
+        .grid-item p {
+            color: inherit;
+            font-size: 0.875rem;
+            opacity: 0.85;
+            margin: 0;
+        }
+
+        .grid-item:hover h4,
+        .grid-item:hover p {
+            color: white;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.7rem;
+            border: 2px solid var(--black);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+            background: white;
+            color: var(--black);
+        }
+
+        .badge-primary { 
+            background: var(--black); 
+            color: white; 
+        }
+
+        .badge-success { 
+            background: white; 
+            color: var(--black);
+            border-style: double;
+            border-width: 3px;
+        }
+
+        .badge-warning { 
+            background: var(--dark-gray); 
+            color: white; 
+        }
+
+        .badge-secondary { 
+            background: var(--lighter-gray); 
+            color: var(--black); 
+        }
+
+        /* TIMELINE - Más compacto */
+        .timeline {
+            position: relative;
+            padding: 1.5rem 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border: 3px solid var(--black);
+            background: white;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 16px;
+            width: 3px;
+            height: calc(100% + 1.5rem);
+            background: var(--black);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        /* CHECKLIST */
+        .checklist {
+            list-style: none;
+            padding: 0.75rem 0;
+        }
+
+        .checklist li {
+            padding: 0.65rem;
+            margin: 0.4rem 0;
+            border: 2px solid var(--black);
+            position: relative;
+            padding-left: 2.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .checklist li:hover {
+            background: var(--lighter-gray);
+        }
+
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 0.65rem;
+            font-size: 1.1rem;
+            color: var(--black);
+        }
+
+        .checklist li.checked {
+            background: var(--black);
+            color: white;
+        }
+
+        .checklist li.checked::before {
+            content: '✓';
+            color: white;
+        }
+
+        /* TABLE */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--black);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--black);
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid var(--black);
+        }
+
+        td {
+            padding: 0.75rem;
+            border: 1px solid var(--black);
+        }
+
+        tr:nth-child(even) {
+            background: var(--lighter-gray);
+        }
+
+        /* CODE */
+        .code-block {
+            background: var(--black);
+            color: white;
+            padding: 1.25rem;
+            border: 3px solid var(--black);
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            font-family: 'Courier New', Consolas, Monaco, monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .code-block .comment {
+            color: var(--light-gray);
+        }
+
+        /* PROCESS FLOW */
+        .process-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 140px;
+            background: white;
+            padding: 1.25rem;
+            border: 2px solid var(--black);
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--black);
+            font-weight: bold;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .process-step .number {
+            background: var(--black);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .process-step h4 {
+            color: var(--black);
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            margin-top: 0;
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin: 0;
+        }
+
+        /* ACCORDION */
+        .accordion-item {
+            background: white;
+            margin-bottom: 1rem;
+            border: 2px solid var(--black);
+        }
+
+        .accordion-header {
+            padding: 1.25rem;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .accordion-header:hover {
+            background: var(--lighter-gray);
+        }
+
+        .accordion-item.active .accordion-header {
+            background: var(--black);
+            color: white;
+            border-bottom: 2px solid white;
+        }
+
+        .accordion-header h4 {
+            color: inherit;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 5000px;
+        }
+
+        .accordion-body {
+            padding: 1.25rem;
+            border-top: 2px solid var(--black);
+        }
+
+        /* ALERT */
+        .alert {
+            padding: 1rem 1.25rem;
+            border: 3px solid var(--black);
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .alert-success {
+            background: white;
+            border-style: double;
+            border-width: 4px;
+        }
+
+        .alert-warning {
+            background: var(--lighter-gray);
+        }
+
+        .alert-danger {
+            background: var(--black);
+            color: white;
+        }
+
+        .alert-info {
+            background: white;
+            border-style: dashed;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--black);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 3px solid var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* QUICK ACCESS - Ajustado para Notion */
+        .quick-access {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+        }
+
+        .quick-btn {
+            background: var(--black);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--black);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-btn:hover {
+            background: white;
+            color: var(--black);
+            transform: scale(1.1);
+        }
+
+        .quick-menu {
+            position: absolute;
+            bottom: 65px;
+            right: 0;
+            background: white;
+            border: 2px solid var(--black);
+            padding: 0.75rem;
+            display: none;
+            min-width: 180px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .quick-menu.active {
+            display: block;
+        }
+
+        .quick-menu-item {
+            padding: 0.65rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .quick-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .quick-menu-item:hover {
+            background: var(--black);
+            color: white;
+        }
+
+        /* LINKS */
+        a {
+            color: var(--black);
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: var(--medium-gray);
+        }
+
+        /* UTILITIES */
+        strong {
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        ul:not(.checklist), ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        ul:not(.checklist) li, ol li {
+            margin: 0.25rem 0;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        /* RESPONSIVE - Optimizado para Notion mobile */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .header p {
+                font-size: 0.85rem;
+            }
+
+            .nav-btn {
+                padding: 0.65rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .container {
+                padding: 1rem 0.75rem;
+            }
+
+            .card {
+                padding: 1.25rem;
+            }
+
+            .process-flow {
+                flex-direction: column;
+            }
+
+            .process-step {
+                width: 100%;
+            }
+
+            .process-step::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -1.25rem;
+                transform: translateX(50%);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Print styles - por si alguien imprime */
+        @media print {
+            .nav, .quick-access {
+                display: none;
+            }
+            
+            .accordion-content {
+                max-height: none !important;
+            }
+            
+            .accordion-item {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <h1>📊 Protocolo de Investigación Estratégica</h1>
+            <p>Dirección de Prospectiva Estratégica | GM Capital</p>
+            <div style="margin-top: 0.5rem;">
+                <span class="badge badge-success">v1.0</span>
+                <span class="badge badge-secondary">Feb 2025</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <div class="nav-content">
+            <button class="nav-btn active" onclick="showSection('inicio')">🏠 Inicio</button>
+            <button class="nav-btn" onclick="showSection('playbooks')">📚 Playbooks</button>
+            <button class="nav-btn" onclick="showSection('casos')">🎯 Casos</button>
+            <button class="nav-btn" onclick="showSection('templates')">📝 Templates</button>
+            <button class="nav-btn" onclick="showSection('herramientas')">🛠️ Herramientas</button>
+            <button class="nav-btn" onclick="showSection('recursos')">📖 Recursos</button>
+        </div>
+    </nav>
+
+    <!-- CONTAINER -->
+    <div class="container">
+
+        <!-- INICIO -->
+        <div id="inicio" class="section active">
+            <div class="card">
+                <h2>Bienvenido</h2>
+                <p>Guía operativa para investigaciones estratégicas que fundamenten decisiones de alto impacto en GMC y GMD.</p>
+            </div>
+
+            <div class="card">
+                <h2>🚀 Acceso Rápido</h2>
+                
+                <div class="grid">
+                    <div class="grid-item" onclick="showPlaybook('cuantitativo')">
+                        <h4>📊 Cuantitativo</h4>
+                        <p>Análisis de datos numéricos</p>
+                        <span class="badge badge-primary">Playbook 1</span>
+                    </div>
+                    
+                    <div class="grid-item" onclick="showPlaybook('cualitativo')">
+                        <h4>🎤 Cualitativo</h4>
+                        <p>Entrevistas y contexto</p>
+                        <span class="badge badge-primary">Playbook 2</span>
+                    </div>
+                    
+                    <div class="grid-item" onclick="showPlaybook('mixto')">
+                        <h4>🔄 Mixto</h4>
+                        <p>Números + Contexto</p>
+                        <span class="badge badge-primary">Playbook 3</span>
+                    </div>
+                    
+                    <div class="grid-item" onclick="showPlaybook('prospectivo')">
+                        <h4>🔮 Prospectiva</h4>
+                        <p>Escenarios futuros</p>
+                        <span class="badge badge-primary">Playbook 4</span>
+                    </div>
+                    
+                    <div class="grid-item" onclick="showCaso('densidad')">
+                        <h4>⚖️ Caso Real</h4>
+                        <p>Densidad Optativa</p>
+                        <span class="badge badge-success">Redes Bayesianas</span>
+                    </div>
+                    
+                    <div class="grid-item" onclick="showSection('herramientas')">
+                        <h4>✅ Checklist</h4>
+                        <p>Control de calidad</p>
+                        <span class="badge badge-warning">Herramienta</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 4 Principios</h2>
+                
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>1. Acción</h4>
+                        <p>Informar decisiones reales</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>2. Triangulación</h4>
+                        <p>Múltiples fuentes</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>3. Transparencia</h4>
+                        <p>Supuestos explícitos</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>4. Aprendizaje</h4>
+                        <p>Retrospectivas siempre</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🔄 Proceso: 6 Fases</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1. Encuadre</h4>
+                        <p>Alcance y preguntas <span class="badge badge-secondary">1-2 sem</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2. Arquitectura</h4>
+                        <p>Sistema de recolección <span class="badge badge-secondary">1-2 sem</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>3. Investigación</h4>
+                        <p>Levantamiento <span class="badge badge-secondary">4-8 sem</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>4. Análisis</h4>
+                        <p>Datos → Insights <span class="badge badge-secondary">2-3 sem</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>5. Socialización</h4>
+                        <p>Presentar hallazgos <span class="badge badge-secondary">1-2 sem</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>6. Aprendizaje</h4>
+                        <p>Retrospectiva <span class="badge badge-secondary">1 sem</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAYBOOKS -->
+        <div id="playbooks" class="section">
+            <div class="card">
+                <h2>📚 Playbooks Operativos</h2>
+                <p>Guías paso a paso para cada tipo de investigación</p>
+            </div>
+
+            <!-- P1: CUANTITATIVO -->
+            <div class="accordion-item" id="playbook-cuantitativo">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>📊 Playbook 1: Cuantitativo</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="alert alert-info">
+                            <strong>Usar cuando:</strong> Tienes datos + pregunta descriptiva o correlacional
+                        </div>
+
+                        <h3>Proceso 4 Pasos</h3>
+                        
+                        <div class="process-flow">
+                            <div class="process-step">
+                                <div class="number">1</div>
+                                <h4>Extracción</h4>
+                                <p>1-2 días</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="number">2</div>
+                                <h4>Limpieza</h4>
+                                <p>2-3 días</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="number">3</div>
+                                <h4>Análisis</h4>
+                                <p>3-5 días</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="number">4</div>
+                                <h4>Visualización</h4>
+                                <p>1-2 días</p>
+                            </div>
+                        </div>
+
+                        <h3>Paso 1: Extracción</h3>
+                        <ul class="checklist">
+                            <li>Identificar fuente confiable (GMC, INEGI, AMPI)</li>
+                            <li>Definir período temporal</li>
+                            <li>Exportar en formato limpio (.xlsx, .csv)</li>
+                            <li>Guardar versión RAW sin modificar</li>
+                        </ul>
+
+                        <h3>Paso 2: Limpieza</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Problema</th>
+                                    <th>Solución</th>
+                                </tr>
+                                <tr>
+                                    <td>Valores faltantes</td>
+                                    <td>Eliminar o imputar promedio</td>
+                                </tr>
+                                <tr>
+                                    <td>Duplicados</td>
+                                    <td>Datos > Quitar duplicados</td>
+                                </tr>
+                                <tr>
+                                    <td>Formatos inconsistentes</td>
+                                    <td>Estandarizar fechas/decimales</td>
+                                </tr>
+                                <tr>
+                                    <td>Outliers</td>
+                                    <td>Identificar y decidir</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <strong>CRÍTICO:</strong> Documenta transformaciones en log_limpieza.txt
+                        </div>
+
+                        <div class="code-block">
+LOG DE LIMPIEZA
+Archivo: raw_ocupacion_2024.xlsx
+Fecha: 2025-02-16
+
+Acciones:
+1. Eliminadas 12 filas vacías
+2. Estandarizado "SN PEDRO" → "San Pedro"
+3. Outlier 150% → reemplazado
+
+250 filas → 238 limpias
+                        </div>
+
+                        <h3>Paso 3: Análisis Básico</h3>
+                        <ol>
+                            <li><strong>Estadística descriptiva:</strong> Media, mediana, desviación</li>
+                            <li><strong>Tendencias:</strong> Gráfico línea temporal</li>
+                            <li><strong>Comparaciones:</strong> Gráfico barras por grupo</li>
+                            <li><strong>Correlaciones:</strong> Gráfico dispersión</li>
+                        </ol>
+
+                        <h3>Paso 4: Visualización</h3>
+                        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                            <div>
+                                <h4>✅ Hacer</h4>
+                                <ul>
+                                    <li>1 gráfico = 1 mensaje</li>
+                                    <li>Títulos descriptivos</li>
+                                    <li>Ejes etiquetados</li>
+                                    <li>Fuente citada</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>❌ Evitar</h4>
+                                <ul>
+                                    <li>Gráficos 3D</li>
+                                    <li>Muchos colores</li>
+                                    <li>Decoración sin función</li>
+                                    <li>Texto ilegible</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P2: CUALITATIVO -->
+            <div class="accordion-item" id="playbook-cualitativo">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>🎤 Playbook 2: Cualitativo</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="alert alert-info">
+                            <strong>Usar cuando:</strong> Necesitas entender "por qué" o contexto
+                        </div>
+
+                        <h3>3 Métodos</h3>
+
+                        <h4>A. Entrevistas Semiestructuradas</h4>
+                        <ul>
+                            <li>Duración: 45-60 minutos</li>
+                            <li>Muestra: 5-15 personas</li>
+                            <li>Grabar con permiso</li>
+                            <li>Transcribir y codificar</li>
+                        </ul>
+
+                        <h4>Técnicas de Sondeo</h4>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Situación</th>
+                                    <th>Técnica</th>
+                                </tr>
+                                <tr>
+                                    <td>Superficial</td>
+                                    <td>"Cuéntame más"</td>
+                                </tr>
+                                <tr>
+                                    <td>Necesitas ejemplo</td>
+                                    <td>"¿Ejemplo específico?"</td>
+                                </tr>
+                                <tr>
+                                    <td>Clarificar</td>
+                                    <td>"¿Qué significa [X]?"</td>
+                                </tr>
+                                <tr>
+                                    <td>Emoción</td>
+                                    <td>"¿Cómo te sentiste?"</td>
+                                </tr>
+                                <tr>
+                                    <td>Silencio</td>
+                                    <td>Espera 5 seg, NO llenes</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <h4>B. Grupos Focales</h4>
+                        <ul>
+                            <li>6-10 participantes</li>
+                            <li>90-120 minutos</li>
+                            <li>Moderador + observador</li>
+                            <li>Mesa redonda</li>
+                        </ul>
+
+                        <div class="alert alert-success">
+                            <strong>Reglas:</strong> No hay respuestas correctas • Todos valiosos • Uno habla a la vez • Confidencialidad
+                        </div>
+
+                        <h4>C. Observación Etnográfica</h4>
+                        <ul>
+                            <li><strong>No participante:</strong> Solo observar</li>
+                            <li><strong>Participante:</strong> Involucrarse</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P3: MIXTO -->
+            <div class="accordion-item" id="playbook-mixto">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>🔄 Playbook 3: Mixto</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="alert alert-info">
+                            <strong>Usar cuando:</strong> Pregunta compleja requiere números Y contexto
+                        </div>
+
+                        <h3>Principio</h3>
+                        <div class="code-block">
+CUANTI → Identifica patrón
+   ↓
+CUALI → Explica patrón
+   ↓
+TRIANGULACIÓN → Hallazgo robusto
+                        </div>
+
+                        <h3>3 Estrategias</h3>
+                        <ol>
+                            <li><strong>Secuencial Explicativa:</strong> Primero cuanti, luego cuali</li>
+                            <li><strong>Secuencial Exploratoria:</strong> Primero cuali, luego cuanti</li>
+                            <li><strong>Convergente:</strong> Paralelo, luego comparar</li>
+                        </ol>
+
+                        <div class="alert alert-success">
+                            <strong>Ejemplo:</strong><br>
+                            CUANTI: Ocupación +12pts con >30% F&B<br>
+                            CUALI: "Busco experiencia social"<br>
+                            SÍNTESIS: F&B ancla nueva dinámica
+                        </div>
+
+                        <h3>Matriz Triangulación</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Hallazgo</th>
+                                    <th>Cuanti</th>
+                                    <th>Cuali</th>
+                                    <th>Confianza</th>
+                                </tr>
+                                <tr>
+                                    <td>F&B ↑ afluencia</td>
+                                    <td>✅ r=0.72</td>
+                                    <td>✅ 9/12</td>
+                                    <td><span class="badge badge-success">ALTA</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Jóvenes: experiencias</td>
+                                    <td>❌ Sin data</td>
+                                    <td>✅ Emergente</td>
+                                    <td><span class="badge badge-warning">MEDIA</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P4: PROSPECTIVO -->
+            <div class="accordion-item" id="playbook-prospectivo">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>🔮 Playbook 4: Prospectivo</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="alert alert-info">
+                            <strong>Usar cuando:</strong> Horizonte >5 años + alta incertidumbre
+                        </div>
+
+                        <h3>2 Fases</h3>
+
+                        <h4>Fase 1: Horizon Scanning (STEEP)</h4>
+                        <ul>
+                            <li><strong>S</strong>ocial: Demografía, valores</li>
+                            <li><strong>T</strong>ecnológico: Innovaciones</li>
+                            <li><strong>E</strong>conómico: Modelos negocio</li>
+                            <li><strong>E</strong>cológico: Sostenibilidad</li>
+                            <li><strong>P</strong>olítico: Regulación</li>
+                        </ul>
+
+                        <h4>Matriz Priorización</h4>
+                        <div class="code-block">
+  IMPACTO: Alto
+       │
+   ────┼────
+       │
+Baja │🔔│🚨│ Alta
+PROB │  │  │ PROB
+   ──┼────┤
+   ❌│📊│
+   ──┴────┘
+     Bajo
+
+🚨 Actuar ya
+📊 Investigar
+🔔 Monitorear
+❌ Ignorar
+                        </div>
+
+                        <h4>Fase 2: Escenarios 2×2</h4>
+                        <ol>
+                            <li>Identificar 2 incertidumbres críticas</li>
+                            <li>Construir matriz</li>
+                            <li>Desarrollar 4 narrativas</li>
+                            <li>Extraer acciones robustas/contingentes</li>
+                        </ol>
+
+                        <div class="code-block">
+    DISCRETO
+        │
+    ────┼────
+EXCLUSIVO│ESC3│ESC4
+    ────┼────
+ACCESIBLE│ESC1│ESC2
+    ────┴────
+      VISIBLE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASOS -->
+        <div id="casos" class="section">
+            <div class="card">
+                <h2>🎯 Casos de Estudio</h2>
+                <p>Proyectos reales ejecutados</p>
+            </div>
+
+            <div class="accordion-item" id="caso-densidad">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>⚖️ Densidad Optativa ZUL</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <span class="badge badge-primary">Redes Bayesianas</span>
+                        <span class="badge badge-warning">3 semanas</span>
+                        <span class="badge badge-success">Estratégica</span>
+
+                        <h3>Contexto</h3>
+                        <div class="alert alert-danger">
+                            Cambio regulatorio amenaza densidad optativa. Impacto >$2,000M
+                        </div>
+
+                        <h3>Hallazgos</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr>
+                                    <th>Opción</th>
+                                    <th>Valor</th>
+                                    <th>Pérdida</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>A: Negociar 50%</strong></td>
+                                    <td>$29,040M</td>
+                                    <td>-$1,392M</td>
+                                </tr>
+                                <tr>
+                                    <td>B: Desistir</td>
+                                    <td>$28,640M</td>
+                                    <td>-$1,792M</td>
+                                </tr>
+                                <tr>
+                                    <td>C: Legal (12m)</td>
+                                    <td>$28,309M</td>
+                                    <td>-$2,123M</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="alert alert-success">
+                            <strong>Decisión:</strong> Opción A minimiza pérdida esperada
+                        </div>
+
+                        <h3>Aprendizajes</h3>
+                        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                            <div>
+                                <h4>✅ Funcionó</h4>
+                                <ul>
+                                    <li>Scenario Sprint rápido</li>
+                                    <li>Bayesianas cuantifican</li>
+                                    <li>Transparencia → confianza</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>⚠️ Mejorar</h4>
+                                <ul>
+                                    <li>Método costos reputacionales</li>
+                                    <li>Repo benchmarks</li>
+                                    <li>Templates bayesianos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>💎 Lujo México 2045</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <span class="badge badge-primary">Foresight</span>
+                        <span class="badge badge-warning">3 meses</span>
+
+                        <h3>4 Escenarios</h3>
+                        <div class="grid">
+                            <div class="grid-item">
+                                <h4>1. Transparente</h4>
+                                <p>2030: Visible + Exclusivo</p>
+                            </div>
+                            <div class="grid-item">
+                                <h4>2. Híbrido</h4>
+                                <p>2035: Visible + Accesible</p>
+                            </div>
+                            <div class="grid-item">
+                                <h4>3. Unos Cuantos</h4>
+                                <p>2040: Discreto + Exclusivo</p>
+                            </div>
+                            <div class="grid-item">
+                                <h4>4. Valor Esencial</h4>
+                                <p>2045: Discreto + Accesible</p>
+                            </div>
+                        </div>
+
+                        <h3>Hallazgos</h3>
+                        <ul>
+                            <li>Transición: Ostentoso → Silencioso</li>
+                            <li>Gen Z/Alpha: Valores > Logos</li>
+                            <li>Brecha aspiracional ↑</li>
+                            <li>Regulación → discreción</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMPLATES -->
+        <div id="templates" class="section">
+            <div class="card">
+                <h2>📝 Templates</h2>
+                
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>📋 Brief</h4>
+                        <p>Define alcance</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>📊 Plan</h4>
+                        <p>Arquitectura info</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🎤 Guión</h4>
+                        <p>Entrevistas</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🔮 Señal</h4>
+                        <p>Foresight</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>📄 Reporte</h4>
+                        <p>Hallazgos completo</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>📝 Memo</h4>
+                        <p>Proyectos tácticos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Estructura Reporte</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1. Portada</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2. Resumen Ejecutivo</h4>
+                        <p>≤2 páginas</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>3. Introducción</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>4. Metodología</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>5. Hallazgos</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>6. Implicaciones</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>7. Recomendaciones</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>8. Discusión</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>9. Conclusión</h4>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>10. Anexos</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERRAMIENTAS -->
+        <div id="herramientas" class="section">
+            <div class="card">
+                <h2>🛠️ Herramientas</h2>
+            </div>
+
+            <div class="card">
+                <h3>✅ Checklist Calidad</h3>
+
+                <h4>TRAZABILIDAD</h4>
+                <ul class="checklist">
+                    <li>Fuentes citadas formato consistente</li>
+                    <li>Supuestos explícitos en Metodología</li>
+                    <li>Proceso replicable</li>
+                    <li>Log procesamiento documentado</li>
+                </ul>
+
+                <h4>TRIANGULACIÓN</h4>
+                <ul class="checklist">
+                    <li>Múltiples fuentes (≥2 vértices)</li>
+                    <li>Validación con stakeholders</li>
+                    <li>Consistencia entre fuentes</li>
+                    <li>Contradicciones documentadas</li>
+                </ul>
+
+                <h4>ACCIONABILIDAD</h4>
+                <ul class="checklist">
+                    <li>Responde pregunta del brief</li>
+                    <li>Recomendaciones específicas</li>
+                    <li>"So what" claro y explícito</li>
+                    <li>Stakeholders pueden decidir</li>
+                </ul>
+
+                <h4>RIGOR</h4>
+                <ul class="checklist">
+                    <li>Metodología apropiada</li>
+                    <li>Análisis robusto sin saltos lógicos</li>
+                    <li>Limitaciones declaradas</li>
+                    <li>Nivel confianza explícito</li>
+                </ul>
+
+                <h4>COMUNICACIÓN</h4>
+                <ul class="checklist">
+                    <li>Resumen ejecutivo ≤2 páginas</li>
+                    <li>Visualizaciones claras</li>
+                    <li>Tono apropiado audiencia</li>
+                    <li>Sin errores ortográficos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Nomenclatura</h3>
+                <div class="code-block">
+[AAAA-MM]_[TIPO]_[TEMA]_[VERSION].ext
+
+Ejemplos:
+2025-02_REPORTE_Densidad-ZUL_v1.pdf
+2025-03_PRESENTACION_Retail_draft.pptx
+2025-01_DATOS_Ocupacion_final.xlsx
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Stack Tecnológico</h3>
+                <div class="grid">
+                    <div>
+                        <h4>Cuantitativo</h4>
+                        <ul>
+                            <li>Excel</li>
+                            <li>Power BI</li>
+                            <li>Python</li>
+                            <li>Hugin Expert</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Cualitativo</h4>
+                        <ul>
+                            <li>NVivo</li>
+                            <li>Atlas.ti</li>
+                            <li>Otter.ai</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Gestión</h4>
+                        <ul>
+                            <li>Monday</li>
+                            <li>Notion</li>
+                            <li>Miro</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Colaboración</h4>
+                        <ul>
+                            <li>Google WS</li>
+                            <li>Microsoft 365</li>
+                            <li>SharePoint</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECURSOS -->
+        <div id="recursos" class="section">
+            <div class="card">
+                <h2>📖 Recursos</h2>
+                
+                <h3>Bibliografía Clave</h3>
+                <ul>
+                    <li>Schwartz, P. (1991). <em>The Art of the Long View</em></li>
+                    <li>Creswell, J. W. (2014). <em>Research Design</em></li>
+                    <li>Hubbard, D. W. (2014). <em>How to Measure Anything</em></li>
+                    <li>Saldaña, J. (2015). <em>Coding Manual</em></li>
+                </ul>
+
+                <h3>Fuentes de Datos</h3>
+                <ul>
+                    <li><strong>INEGI:</strong> Datos oficiales (inegi.org.mx)</li>
+                    <li><strong>CONAPO:</strong> Demografía (gob.mx/conapo)</li>
+                    <li><strong>Banxico:</strong> Económicos (banxico.org.mx)</li>
+                    <li><strong>AMPI:</strong> Inmobiliario (ampi.mx)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🎯 KPIs Año 1</h3>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Meta</th>
+                        </tr>
+                        <tr>
+                            <td>Adopción (% decisiones respaldadas)</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td>Impacto (ROI)</td>
+                            <td>>5:1</td>
+                        </tr>
+                        <tr>
+                            <td>Eficiencia (% on-time)</td>
+                            <td>90%</td>
+                        </tr>
+                        <tr>
+                            <td>Calidad (NPS)</td>
+                            <td>>+50</td>
+                        </tr>
+                        <tr>
+                            <td>Capacidad (proyectos/año)</td>
+                            <td>8-12</td>
+                        </tr>
+                        <tr>
+                            <td>Aprendizaje (% retrospectivas)</td>
+                            <td>100%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- QUICK MENU -->
+    <div class="quick-access">
+        <div class="quick-menu" id="quickMenu">
+            <div class="quick-menu-item" onclick="showSection('inicio'); toggleQuickMenu()">🏠 Inicio</div>
+            <div class="quick-menu-item" onclick="showPlaybook('cuantitativo'); toggleQuickMenu()">📊 Cuantitativo</div>
+            <div class="quick-menu-item" onclick="showPlaybook('cualitativo'); toggleQuickMenu()">🎤 Cualitativo</div>
+            <div class="quick-menu-item" onclick="showPlaybook('mixto'); toggleQuickMenu()">🔄 Mixto</div>
+            <div class="quick-menu-item" onclick="showPlaybook('prospectivo'); toggleQuickMenu()">🔮 Prospectivo</div>
+            <div class="quick-menu-item" onclick="scrollToTop(); toggleQuickMenu()">⬆️ Arriba</div>
+        </div>
+        <button class="quick-btn" onclick="toggleQuickMenu()">☰</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>Protocolo de Investigación GMC</strong></p>
+        <p>v1.0 | Febrero 2025</p>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        function toggleQuickMenu() {
+            document.getElementById('quickMenu').classList.toggle('active');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPlaybook(type) {
+            showSection('playbooks');
+            setTimeout(() => {
+                const playbook = document.getElementById('playbook-' + type);
+                if (playbook) {
+                    playbook.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (!playbook.classList.contains('active')) {
+                        playbook.querySelector('.accordion-header').click();
+                    }
+                }
+            }, 300);
+        }
+
+        function showCaso(type) {
+            showSection('casos');
+            setTimeout(() => {
+                const caso = document.getElementById('caso-' + type);
+                if (caso) {
+                    caso.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (!caso.classList.contains('active')) {
+                        caso.querySelector('.accordion-header').click();
+                    }
+                }
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.checklist li').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                });
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            const quickAccess = document.querySelector('.quick-access');
+            const quickMenu = document.getElementById('quickMenu');
+            if (quickAccess && !quickAccess.contains(event.target) && quickMenu && quickMenu.classList.contains('active')) {
+                quickMenu.classList.remove('active');
+            }
+        });
+
+        // Prevenir errores en Notion iframe
+        window.addEventListener('error', function(e) {
+            console.log('Error handled:', e.message);
+            return true;
+        });
+    </script>
+
+</body>
+</html>
